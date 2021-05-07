@@ -14,9 +14,11 @@ TBD
 
 # 環境構築
 DEVELOPMENT.md に従ってデプロイ環境を構築
+
 https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/DEVELOPMENT.md
 
 OS環境としてUbuntu 20.04.1 LTSを用意。
+
 `20.04.1 LTS (GNU/Linux 5.4.0-72-generic x86_64)`
 
 Dependencyとして以下4つのソフトウェアが挙げられているので順次インストール。
@@ -25,6 +27,8 @@ Dependencyとして以下4つのソフトウェアが挙げられているので
 * jq
 * sed (Ubuntuではプリインストール)
 * aws-cli
+* npm-run-all (デプロイに必要)
+* typescript (デプロイに必要)
 
 ## jqのインストール
 (JSONデータ加工)
@@ -281,7 +285,9 @@ user1@ubuntu:~$
 ### AWS CLIのインストール
 
 `$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
+
 `$ unzip awscliv2.zip`
+
 `$ sudo ./aws/install`
 
 ```
@@ -319,6 +325,7 @@ user1@ubuntu:~$
 ### AWS CLIのプロファイル設定
 
 `$ aws configure --profile your-profile-name`
+
 `$ export AWS_PROFILE="your-profile-name"`
 
 ```
@@ -331,6 +338,40 @@ user1@ubuntu:~$
 user1@ubuntu:~$ export AWS_PROFILE="my_profile"
 user1@ubuntu:~$
 ```
+
+## npm-run-allのインストール
+
+serverlessのデプロイ中で`npm-run-all`が使用されているためインストールが必要。
+
+`$ sudo npm install -g npm-run-all`
+
+```
+user1@ubuntu:~$ sudo npm install -g npm-run-all
+/usr/bin/run-p -> /usr/lib/node_modules/npm-run-all/bin/run-p/index.js
+/usr/bin/run-s -> /usr/lib/node_modules/npm-run-all/bin/run-s/index.js
+/usr/bin/npm-run-all -> /usr/lib/node_modules/npm-run-all/bin/npm-run-all/index.js
++ npm-run-all@4.1.5
+added 69 packages from 40 contributors in 3.239s
+user1@ubuntu:~$
+```
+(メモ:グローバルではなくローカルインストールの方が良さそう）
+
+## typescriptのインストール
+
+serverlessのデプロイ中で`tsc`が使用されているためインストールが必要。
+
+`$ sudo npm install -g typescript`
+
+```
+user1@ubuntu:~$ sudo npm install -g typescript
+/usr/bin/tsc -> /usr/lib/node_modules/typescript/bin/tsc
+/usr/bin/tsserver -> /usr/lib/node_modules/typescript/bin/tsserver
++ typescript@4.2.4
+added 1 package from 1 contributor in 2.109s
+user1@ubuntu:~$
+```
+(メモ:グローバルではなくローカルインストールの方が良さそう）
+
 
 # remote-patient-monitoring-apiのデプロイ
 
@@ -411,7 +452,7 @@ user1@ubuntu:~$
   "AuthPatientUserPoolDomain": "rpm-patient",                    # rpmの部分を変更する。AWSリージョン内で一意な名前である必要がある。
   "OauthCallbackURL": "https://stg.remotepatientmonitoring.jp",  # FQDNの部分を公開URLのFQDNに変更する。（OAUTHを使わなければ不要？）
   "OauthSignoutURL": "https://stg.remotepatientmonitoring.jp",   # FQDNの部分を公開URLのFQDNに変更する。（OAUTHを使わなければ不要？）
-  "Bucket": "remote-patient-monitoring-stg",                     # remote-patient-monitoring-stgの部分を変更する。AWS上で一意な名前である必要がある。
+  "Bucket": "remote-patient-monitoring",                         # remote-patient-monitoring-stgの部分を変更する。AWS上で一意な名前である必要がある。
   "DebugMode": "on",
   "DBPrefix": "STGRPM-",                                         # STGRPMの部分を変更する。
   "AdminUserEmail": "example@example.com",                       # 管理者のメールアドレスに変更する。
@@ -423,6 +464,36 @@ user1@ubuntu:~$
 }
 ```
 
+#### ステージング環境の設定ファイル編集 stg.json
+
+`config/stg.json` のパラメータを編集。
+
+`stg.json`
+```
+{
+  "AuthAdminUserPoolDomain": "stg-icecake-rpm-admin",
+  "AuthNurseUserPoolDomain": "stg-icecake-rpm-nurse",
+  "AuthPatientUserPoolDomain": "stg-icecake-patient",
+  "OauthCallbackURL": "https://stg.icecake-remotepatientmonitoring.jp",
+  "OauthSignoutURL": "https://stg.icecake-remotepatientmonitoring.jp",
+  "Bucket": "icecake-remote-patient-monitoring-stg",
+  "DebugMode": "on",
+  "DBPrefix": "ICECAKERPM-",
+  "AdminUserEmail": "icecake0141@users.noreply.github.com",
+  "AdminUserName": "admin",
+  "SMS_ENDPOINT":"https://sms-host-setting",
+  "SMS_SECURITYKEY": "your_securitykey",
+  "SMS_ACCESSKEY": "your_access_key",
+  "LOGINURL": "https://client.stg.icecake-remotepatientmonitoring.jp/login/"
+}
+```
+
+
+# サービスのデプロイ
+
+## npm install
+
+## npm run deploy
 
 
 # そのほか参考にしたサイト
