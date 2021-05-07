@@ -1,3 +1,4 @@
+# はじめに
 本テキストは遠隔患者モニタリングシステム (https://github.com/codeforjapan/remote-patient-monitoring-api) のインストールを試してみたメモになります。
 
 ***
@@ -16,11 +17,12 @@ https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/
 OS環境としてUbuntu 20.04.1 LTSを用意。
 `20.04.1 LTS (GNU/Linux 5.4.0-72-generic x86_64)`
 
-Dependencyとして以下4つのソフトウェアが上げらているので順次インストール。
+Dependencyとして以下4つのソフトウェアが挙げられているので順次インストール。
 * Serverless
 * node version 12.x
 * jq
 * sed (Ubuntuではプリインストール)
+* aws-cli
 
 ## jqのインストール
 (JSONデータ加工)
@@ -54,7 +56,7 @@ user1@ubuntu:~$
 NodeSourceのバイナリディストリビューションを使用する。(nvmを使用してもよい)
 https://github.com/nodesource/distributions/blob/master/README.md
 
-### NodeSourceリポジトリの有効化
+### NodeSource 12.xリポジトリの有効化
 `$ curl -fsSL https://deb.nodesource.com/setup_12.x | sudo bash -`
 
 ```
@@ -110,5 +112,204 @@ Reading package lists... Done
      sudo apt-get update && sudo apt-get install yarn
 
 
+user1@ubuntu:~$
+```
+
+### nodejsのインストール
+`$ sudo apt-get install -y nodejs`
+
+```
+user1@ubuntu:~$ sudo apt-get install -y nodejs
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following NEW packages will be installed:
+  nodejs
+0 upgraded, 1 newly installed, 0 to remove and 3 not upgraded.
+Need to get 18.1 MB of archives.
+After this operation, 93.6 MB of additional disk space will be used.
+Get:1 https://deb.nodesource.com/node_12.x focal/main amd64 nodejs amd64 12.22.1-deb-1nodesource1 [18.1 MB]
+Fetched 18.1 MB in 2s (12.0 MB/s)
+Selecting previously unselected package nodejs.
+(Reading database ... 71294 files and directories currently installed.)
+Preparing to unpack .../nodejs_12.22.1-deb-1nodesource1_amd64.deb ...
+Unpacking nodejs (12.22.1-deb-1nodesource1) ...
+Setting up nodejs (12.22.1-deb-1nodesource1) ...
+Processing triggers for man-db (2.9.1-1) ...
+user1@ubuntu:~$
+```
+
+## Serverlessフレームワークのインストール
+
+### スタンドアロンバイナリとしてインストール
+`$ curl -o- -L https://slss.io/install | sudo bash`
+
+```
+user1@ubuntu:~$ curl -o- -L https://slss.io/install | sudo bash
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   178  100   178    0     0    936      0 --:--:-- --:--:-- --:--:--   936
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  3897  100  3897    0     0   2135      0  0:00:01  0:00:01 --:--:--  3672
+
+ Installing Serverless!
+
+ Downloading binary for version 2.40.0...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   626  100   626    0     0   2086      0 --:--:-- --:--:-- --:--:--  2086
+100  154M  100  154M    0     0  12.9M      0  0:00:11  0:00:11 --:--:-- 15.0M
+
+ Added the following to /root/.bashrc:
+
+# Added by serverless binary installer
+export PATH="$HOME/.serverless/bin:$PATH"
+
+ Added the following to /root/.profile:
+
+# Added by serverless binary installer
+export PATH="$HOME/.serverless/bin:$PATH"
+
+   lqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqk
+   x                                                                                     x
+   x   Serverless Framework successfully installed!                                      x
+   x                                                                                     x
+   x   To start your first project, please open another terminal and run 都erverless・   x
+   x                                                                                     x
+   x   You can uninstall at anytime by running 都erverless uninstall・                   x
+   x                                                                                     x
+   mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj
+
+user1@ubuntu:~$
+```
+
+### 参考：npmを使用した場合エラーが出る
+※ npmを使用してインストールするといくつかエラーを吐く。nodeのメジャーバージョンが古いため？
+
+`$ npm install -g serverless`
+
+```
+user1@ubuntu:~$ sudo npm install -g serverless
+npm WARN deprecated request-promise-native@1.0.9: request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142
+npm WARN deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+npm WARN deprecated har-validator@5.1.5: this library is no longer supported
+/usr/bin/serverless -> /usr/lib/node_modules/serverless/bin/serverless.js
+/usr/bin/sls -> /usr/lib/node_modules/serverless/bin/serverless.js
+
+> snappy@6.3.5 install /usr/lib/node_modules/serverless/node_modules/snappy
+> prebuild-install || node-gyp rebuild
+
+prebuild-install WARN install EACCES: permission denied, access '/root/.npm'
+gyp WARN EACCES current user ("nobody") does not have permission to access the dev dir "/root/.cache/node-gyp/12.22.1"
+gyp WARN EACCES attempting to reinstall using temporary dev dir "/usr/lib/node_modules/serverless/node_modules/snappy/.node-gyp"
+gyp WARN install got an error, rolling back install
+gyp WARN install got an error, rolling back install
+gyp ERR! configure error
+gyp ERR! stack Error: EACCES: permission denied, mkdir '/usr/lib/node_modules/serverless/node_modules/snappy/.node-gyp'
+gyp ERR! System Linux 5.4.0-72-generic
+gyp ERR! command "/usr/bin/node" "/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+gyp ERR! cwd /usr/lib/node_modules/serverless/node_modules/snappy
+gyp ERR! node -v v12.22.1
+gyp ERR! node-gyp -v v5.1.0
+gyp ERR! not ok
+
+> protobufjs@6.11.2 postinstall /usr/lib/node_modules/serverless/node_modules/protobufjs
+> node scripts/postinstall
+
+
+> aws-sdk@2.902.0 postinstall /usr/lib/node_modules/serverless/node_modules/aws-sdk
+> node scripts/check-node-version.js
+
+
+> serverless@2.40.0 postinstall /usr/lib/node_modules/serverless
+> node ./scripts/postinstall.js
+
+
+   lqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqk
+   x                                                   x
+   x   Serverless Framework successfully installed!    x
+   x                                                   x
+   x   To start your first project run 'serverless'.   x
+   x                                                   x
+   mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj
+
+npm WARN optional SKIPPING OPTIONAL DEPENDENCY: fsevents@~2.3.1 (node_modules/serverless/node_modules/chokidar/node_modules/fsevents):
+npm WARN notsup SKIPPING OPTIONAL DEPENDENCY: Unsupported platform for fsevents@2.3.2: wanted {"os":"darwin","arch":"any"} (current: {"os":"linux","arch":"x64"})
+npm WARN optional SKIPPING OPTIONAL DEPENDENCY: snappy@6.3.5 (node_modules/serverless/node_modules/snappy):
+npm WARN optional SKIPPING OPTIONAL DEPENDENCY: snappy@6.3.5 install: `prebuild-install || node-gyp rebuild`
+npm WARN optional SKIPPING OPTIONAL DEPENDENCY: Exit status 1
+
++ serverless@2.40.0
+added 602 packages from 422 contributors in 45.596s
+user1@ubuntu:~$
+```
+
+## aws-cliのインストール
+
+https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/cli-chap-install.html
+インストールファイルがzip形式で提供されているため、まずunzipをインストールしておく。
+
+### unzipのインストール
+`$ sudo apt-get install unzip`
+
+```
+user1@ubuntu:~$ sudo apt-get install unzip
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+Suggested packages:
+  zip
+The following NEW packages will be installed:
+  unzip
+0 upgraded, 1 newly installed, 0 to remove and 3 not upgraded.
+Need to get 169 kB of archives.
+After this operation, 593 kB of additional disk space will be used.
+Get:1 http://ca.archive.ubuntu.com/ubuntu focal/main amd64 unzip amd64 6.0-25ubuntu1 [169 kB]
+Fetched 169 kB in 0s (512 kB/s)
+Selecting previously unselected package unzip.
+(Reading database ... 76179 files and directories currently installed.)
+Preparing to unpack .../unzip_6.0-25ubuntu1_amd64.deb ...
+Unpacking unzip (6.0-25ubuntu1) ...
+Setting up unzip (6.0-25ubuntu1) ...
+Processing triggers for mime-support (3.64ubuntu1) ...
+Processing triggers for man-db (2.9.1-1) ...
+user1@ubuntu:~$
+```
+
+### AWS CLIのインストール
+
+`$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
+`$ unzip awscliv2.zip`
+`$ sudo ./aws/install`
+
+```
+user1@ubuntu:~$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 41.4M  100 41.4M    0     0  10.4M      0  0:00:03  0:00:03 --:--:-- 10.4M
+user1@ubuntu:~$ ls
+awscliv2.zip  node_modules  package-lock.json
+user1@ubuntu:~$
+```
+
+```
+user1@ubuntu:~$ unzip awscliv2.zip
+Archive:  awscliv2.zip
+   creating: aws/
+   creating: aws/dist/
+  inflating: aws/THIRD_PARTY_LICENSES
+  inflating: aws/install
+    <中略>
+  inflating: aws/dist/botocore/data/resourcegroupstaggingapi/2017-01-26/service-2.json
+  inflating: aws/dist/botocore/data/resourcegroupstaggingapi/2017-01-26/paginators-1.json
+user1@ubuntu:~$
+```
+
+```
+user1@ubuntu:~$ sudo ./aws/install
+You can now run: /usr/local/bin/aws --version
+user1@ubuntu:~$
+user1@ubuntu:~$ /usr/local/bin/aws --version
+aws-cli/2.2.3 Python/3.8.8 Linux/5.4.0-72-generic exe/x86_64.ubuntu.20 prompt/off
 user1@ubuntu:~$
 ```
