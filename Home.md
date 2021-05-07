@@ -348,24 +348,86 @@ Serverless: Successfully installed "remote-patient-monitoring-api"
 user1@ubuntu:~$
 ```
 
-## ServerLessサービスの環境設定
-`config/dev.json`を編集
+実行ディレクトリ直下に remote-patient-monitoring-api/ というディレクトリツリーができる。
 
 ```
+user1@ubuntu:~$ tree --charset=o -L 1 remote-patient-monitoring-api/
+remote-patient-monitoring-api/
+|-- config
+|-- docs
+|-- jest.config.js
+|-- -jest-dynamodb-config.js
+|-- LICENSE
+|-- migrations
+|-- package.json
+|-- package-lock.json
+|-- README.md
+|-- serverless-dynamodb.yml
+|-- serverless-lambda.yml
+|-- serverless.yml
+|-- src
+|-- swagger.ts.old
+|-- templates
+|-- test
+|-- tsconfig.eslint.json
+|-- tsconfig-jest.json
+|-- tsconfig.json
+|-- tsconfig-swagger.json
+|-- util
+|-- webpack.config.js
+`-- webpack-lambda.config.js
+
+7 directories, 16 files
+user1@ubuntu:~$
+```
+
+## ServerLessサービスの環境設定
+
+### `config` ディレクトリ配下のファイルを修正
+
+```
+user1@ubuntu:~$ tree --charset=o -L 1 remote-patient-monitoring-api/config/
+remote-patient-monitoring-api/config/
+|-- configtype.d.ts
+|-- dev.json
+`-- stg.json.sample
+
+0 directories, 3 files
+user1@ubuntu:~$
+```
+
+#### プロダクション環境の設定ファイル作成 prd.json
+
+ステージング環境用のサンプルファイル `stg.json.sample` を `prd.json` としてコピー。
+`user1@ubuntu:~/remote-patient-monitoring-api/config$ cp stg.json.sample prd.json`
+
+本番環境の設定ファイル `config/prd.json` のパラメータを編集。
+
+`prd.json`
+```
 {
-  "AuthAdminUserPoolDomain":"your-api-domain-admin",     # your-api-domainの部分を
-  "AuthNurseUserPoolDomain":"your-api-domain-nurse",
-  "AuthPatientUserPoolDomain":"your-api-domain-patient",
-  "AuthAdminUserPoolDomain":"your.api.domain",
-  "OauthCallbackURL":"https://your.callback.url",
-  "OauthSignoutURL":"https://your.signout.url",
-  "Bucket":"your-bucket-name",
-  "DebugMode":"on"
-  "DBPrefix":"RemotePatientMonitoring-",
+  "AuthAdminUserPoolDomain": "rpm-admin",                        # rpmの部分を変更する。AWSリージョン内で一意な名前である必要がある。
+  "AuthNurseUserPoolDomain": "rpm-nurse",                        # rpmの部分を変更する。AWSリージョン内で一意な名前である必要がある。
+  "AuthPatientUserPoolDomain": "rpm-patient",                    # rpmの部分を変更する。AWSリージョン内で一意な名前である必要がある。
+  "OauthCallbackURL": "https://stg.remotepatientmonitoring.jp",  # FQDNの部分を公開URLのFQDNに変更する。（OAUTHを使わなければ不要？）
+  "OauthSignoutURL": "https://stg.remotepatientmonitoring.jp",   # FQDNの部分を公開URLのFQDNに変更する。（OAUTHを使わなければ不要？）
+  "Bucket": "remote-patient-monitoring-stg",                     # remote-patient-monitoring-stgの部分を変更する。AWS上で一意な名前である必要がある。
+  "DebugMode": "on",
+  "DBPrefix": "STGRPM-",                                         # STGRPMの部分を変更する。
+  "AdminUserEmail": "example@example.com",                       # 管理者のメールアドレスに変更する。
+  "AdminUserName": "admin",
+  "SMS_ENDPOINT":"https://sms-host-setting",                     # 要確認。認証用SMSゲートウェイの設定?
+  "SMS_SECURITYKEY": "your_securitykey",                         # 要確認。認証用SMSゲートウェイの設定?
+  "SMS_ACCESSKEY": "your_access_key",                            # 要確認。認証用SMSゲートウェイの設定?
+  "LOGINURL": "https://client.rms.stopcovid19.jp//login/"        # 要確認。患者のログイン用公開URLの設定?
 }
 ```
 
+
+
 # そのほか参考にしたサイト
 
+
 * しうまいうまー さんの remote-patient-monitoring-api インストールメモ
+
 https://note.com/siumaiuma/n/n2dd3f3d9a8ab
