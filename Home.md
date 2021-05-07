@@ -491,10 +491,14 @@ user1@ubuntu:~$
 
 # サービスのデプロイ
 
-## npm install
-
 ## npm run deploy
 
+`$ npm run deploy`
+
+```
+user1@ubuntu:~/remote-patient-monitoring-api/config$ npm run deploy
+
+```
 
 # そのほか参考にしたサイト
 
