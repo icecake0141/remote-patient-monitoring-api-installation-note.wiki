@@ -9,6 +9,8 @@ https://github.com/codeforjapan/remote-patient-monitoring-api
 * 参考ドキュメント
 https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/DEVELOPMENT.md
 
+# AWSアクセスキー発行
+TBD
 
 # 環境構築
 DEVELOPMENT.md に従ってデプロイ環境を構築
@@ -246,7 +248,7 @@ user1@ubuntu:~$
 
 ## aws-cliのインストール
 
-https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/cli-chap-install.html
+https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/install-cliv2.html
 インストールファイルがzip形式で提供されているため、まずunzipをインストールしておく。
 
 ### unzipのインストール
@@ -313,3 +315,57 @@ user1@ubuntu:~$ /usr/local/bin/aws --version
 aws-cli/2.2.3 Python/3.8.8 Linux/5.4.0-72-generic exe/x86_64.ubuntu.20 prompt/off
 user1@ubuntu:~$
 ```
+
+### AWS CLIのプロファイル設定
+
+`$ aws configure --profile your-profile-name`
+`$ export AWS_PROFILE="your-profile-name"`
+
+```
+user1@ubuntu:~$ aws configure --profile my_profile
+AWS Access Key ID [None]: XXXXXXXXXXX (キーIDを入力)
+AWS Secret Access Key [None]: XXXXXXXXXXXXXXXXXXXXXX (アクセスキーを入力)
+Default region name [None]:
+Default output format [None]:
+user1@ubuntu:~$
+user1@ubuntu:~$ export AWS_PROFILE="my_profile"
+user1@ubuntu:~$
+```
+
+# remote-patient-monitoring-apiのデプロイ
+
+## gitリポジトリのダウンロード
+
+遠隔患者モニタリングシステム (https://github.com/codeforjapan/remote-patient-monitoring-api) をServerLessサービスとしてダウンロード
+
+`serverless install -u https://github.com/your-url-to-the-serverless-service`
+
+```
+user1@ubuntu:~$ serverless install -u https://github.com/codeforjapan/remote-patient-monitoring-api.git
+Serverless: Running "serverless" installed locally (in service node_modules)
+Serverless: Downloading and installing "remote-patient-monitoring-api"...
+Serverless: Successfully installed "remote-patient-monitoring-api"
+user1@ubuntu:~$
+```
+
+## ServerLessサービスの環境設定
+`config/dev.json`を編集
+
+```
+{
+  "AuthAdminUserPoolDomain":"your-api-domain-admin",     # your-api-domainの部分を
+  "AuthNurseUserPoolDomain":"your-api-domain-nurse",
+  "AuthPatientUserPoolDomain":"your-api-domain-patient",
+  "AuthAdminUserPoolDomain":"your.api.domain",
+  "OauthCallbackURL":"https://your.callback.url",
+  "OauthSignoutURL":"https://your.signout.url",
+  "Bucket":"your-bucket-name",
+  "DebugMode":"on"
+  "DBPrefix":"RemotePatientMonitoring-",
+}
+```
+
+# そのほか参考にしたサイト
+
+* しうまいうまー さんの remote-patient-monitoring-api インストールメモ
+https://note.com/siumaiuma/n/n2dd3f3d9a8ab
