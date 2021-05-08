@@ -1203,7 +1203,13 @@ Domainが重複しているっぽい。`dev.json`を修正していないから�
 
 # そのほか参考にしたサイト
 
+* 本家
+https://docs.google.com/document/d/1ctorno5OTSYuyB7PsYhzPf0cWpjVYZmUWK8StfRoN6Q/edit
 
 * しうまいうまー さんの remote-patient-monitoring-api インストールメモ
 
 https://note.com/siumaiuma/n/n2dd3f3d9a8ab
+
+* ガラスボー さんの Code for Japanの遠隔療養者モニタリングシステムをAWSにデプロイしてみた
+
+https://zenn.dev/garasubo/articles/4336405b222c7b9de1b2
