@@ -48,24 +48,22 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 
 [remote-patient-monitoring-apiのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#remote-patient-monitoring-apiのデプロイ)
 
- [gitリポジトリのダウンロード](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#gitリポジトリのダウンロード)
+-- [gitリポジトリのダウンロード](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#gitリポジトリのダウンロード)
 
- [ServerLessアプリケーションの環境設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションの環境設定)
+-- [ServerLessアプリケーションの環境設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションの環境設定)
 
-  [configディレクトリ配下のファイルを修正](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#configディレクトリ配下のファイルを修正)
+--- [configディレクトリ配下のファイルを修正](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#configディレクトリ配下のファイルを修正)
 
-   [プロダクション環境の設定ファイル作成](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#プロダクション環境の設定ファイル作成)
+---- [プロダクション環境の設定ファイル作成](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#プロダクション環境の設定ファイル作成)
 
-   [開発環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#開発環境の設定ファイル編集)
+---- [開発環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#開発環境の設定ファイル編集)
 
-   [ステージング環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ステージング環境の設定ファイル編集)
-
+---- [ステージング環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ステージング環境の設定ファイル編集)
 
 
 [アプリケーションのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#アプリケーションのデプロイ)
 
- [ServerLessアプリケーションのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションのデプロイ)
-
+-- [ServerLessアプリケーションのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションのデプロイ)
 
 
 [AWSのコスト確認方法](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSのコスト確認方法)
