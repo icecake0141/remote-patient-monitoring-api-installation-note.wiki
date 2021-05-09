@@ -18,31 +18,31 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 
 # 目次
 
-#[AWSアクセスキー発行](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSアクセ)
+[AWSアクセスキー発行](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSアクセ)
 
-#[環境構築](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#環境構築)
+[環境構築](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#環境構築)
 
-##[jqのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#jqのインストール)
+- [jqのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#jqのインストール)
 
-##[node.jsのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#node.jsのインストール)
+- [node.jsのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#node.jsのインストール)
 
-##[Serverlessフレームワークのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#Serverlessフレームワークのインストール)
+- [Serverlessフレームワークのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#Serverlessフレームワークのインストール)
 
-###[スタンドアロンバイナリとしてインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#スタンドアロンバイナリとしてインストール)
+ - [スタンドアロンバイナリとしてインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#スタンドアロンバイナリとしてインストール)
 
-###[参考：npmを使用した場合エラーが出る](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#参考：npmを使用した場合エラーが出る)
+ - [参考：npmを使用した場合エラーが出る](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#参考：npmを使用した場合エラーが出る)
 
-##[aws-cliのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#aws-cliのインストール)
+- [aws-cliのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#aws-cliのインストール)
 
-###[unzipのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#unzipのインストール)
+ - [unzipのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#unzipのインストール)
 
-###[AWSCLIのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのインストール)
+ - [AWSCLIのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのインストール)
 
-###[AWSCLIのプロファイル設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのプロファイル設定)
+ - [AWSCLIのプロファイル設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのプロファイル設定)
 
-##[npm-run-allのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#npm-run-allのインストール)
+- [npm-run-allのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#npm-run-allのインストール)
 
-##[typescriptのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#typescriptのインストール)
+- [typescriptのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#typescriptのインストール)
 
 
 
