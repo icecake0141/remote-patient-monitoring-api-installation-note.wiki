@@ -36,9 +36,9 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 
   [unzipのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#unzipのインストール)
 
-  [AWS CLIのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWS CLIのインストール)
+  [AWSCLIのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのインストール)
 
-  [AWS CLIのプロファイル設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWS CLIのプロファイル設定)
+  [AWSCLIのプロファイル設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのプロファイル設定)
 
  [npm-run-allのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#npm-run-allのインストール)
 
@@ -363,7 +363,7 @@ Processing triggers for man-db (2.9.1-1) ...
 user1@ubuntu:~$
 ```
 
-### AWS CLIのインストール
+### AWSCLIのインストール
 
 `$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
 
@@ -403,7 +403,7 @@ aws-cli/2.2.3 Python/3.8.8 Linux/5.4.0-72-generic exe/x86_64.ubuntu.20 prompt/of
 user1@ubuntu:~$
 ```
 
-### AWS CLIのプロファイル設定
+### AW CLIのプロファイル設定
 
 AWS CLIのプロファイルを設定する。
 
