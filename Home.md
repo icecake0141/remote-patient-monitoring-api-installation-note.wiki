@@ -326,9 +326,12 @@ user1@ubuntu:~$
 
 ### AWS CLIのプロファイル設定
 
+AWS CLIのプロファイルを設定する。
 `$ aws configure --profile your-profile-name`
 
+シェル環境変数に使用するプロファイル名を設定する。
 `$ export AWS_PROFILE="your-profile-name"`
+※ ログアウトや機器再起動でこのシェル環境変数は消滅するので、必要な場合は$HOME/.bashrcなどに追加しておく。
 
 ```
 user1@ubuntu:~$ aws configure --profile my_profile
@@ -463,6 +466,26 @@ user1@ubuntu:~$
   "SMS_SECURITYKEY": "your_securitykey",                         # 要確認。認証用SMSゲートウェイの設定?
   "SMS_ACCESSKEY": "your_access_key",                            # 要確認。認証用SMSゲートウェイの設定?
   "LOGINURL": "https://client.rms.stopcovid19.jp//login/"        # 要確認。患者のログイン用公開URLの設定?
+}
+```
+
+`dev.json`
+```
+{
+  "AuthAdminUserPoolDomain": "dev-icecake-rpm-admin",
+  "AuthNurseUserPoolDomain": "dev-icecake-rpm-nurse",
+  "AuthPatientUserPoolDomain": "dev-icecake-patient",
+  "OauthCallbackURL": "https://dev.icecake-remotepatientmonitoring.jp",
+  "OauthSignoutURL": "https://dev.icecake-remotepatientmonitoring.jp",
+  "Bucket": "icecake-remote-patient-monitoring-dev",
+  "DebugMode": "on",
+  "DBPrefix": "ICECAKERPM-",
+  "AdminUserEmail": "icecake0141@users.noreply.github.com",
+  "AdminUserName": "admin",
+  "SMS_ENDPOINT":"https://sms-host-setting",
+  "SMS_SECURITYKEY": "your_securitykey",
+  "SMS_ACCESSKEY": "your_access_key",
+  "LOGINURL": "https://client.dev.icecake-remotepatientmonitoring.jp/login/"
 }
 ```
 
