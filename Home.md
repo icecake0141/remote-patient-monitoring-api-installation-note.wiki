@@ -356,6 +356,7 @@ user1@ubuntu:~$
 user1@ubuntu:~$ export AWS_PROFILE="my_profile"
 user1@ubuntu:~$
 ```
+※ Default region nameに何も指定しなければ、以降の手順では自動的に `ap-northeast-1` が選択される
 
 ## npm-run-allのインストール
 
@@ -482,6 +483,10 @@ user1@ubuntu:~$
 }
 ```
 
+#### 開発環境の設定ファイル編集 dev.json
+
+開発環境の設定ファイル `config/dev.json` のパラメータを編集。
+
 `dev.json`
 ```
 {
@@ -504,7 +509,7 @@ user1@ubuntu:~$
 
 #### ステージング環境の設定ファイル編集 stg.json
 
-`config/stg.json` のパラメータを編集。
+テスト環境の設定ファイル `config/stg.json` のパラメータを編集。
 
 `stg.json`
 ```
@@ -527,68 +532,58 @@ user1@ubuntu:~$
 ```
 
 
-# サービスのデプロイ
+# アプリケーションのデプロイ
 
-## ServerLessサービスのデプロイ
+## ServerLessアプリケーションのデプロイ
 
 `$ npm run deploy`
 
-※ 初回の展開には5分ぐらいかかる
+※ 初回のデプロイには5分ぐらいかかる
 
 ```
 user1@ubuntu:~/remote-patient-monitoring-api/config$ npm run deploy
 Serverless: Packaging service...
-Serverless: Creating Stack...
-Serverless: Checking Stack create progress...
-CloudFormation - CREATE_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dynamoDb-dev
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - ServerlessDeploymentBucket
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - ServerlessDeploymentBucket
-CloudFormation - CREATE_COMPLETE - AWS::S3::Bucket - ServerlessDeploymentBucket
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
-CloudFormation - CREATE_COMPLETE - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
-CloudFormation - CREATE_COMPLETE - AWS::CloudFormation::Stack - remote-patient-monitoring-dynamoDb-dev
-Serverless: Stack create finished...
 Serverless: Uploading CloudFormation file to S3...
 Serverless: Uploading artifacts...
 Serverless: Validating template...
 Serverless: Updating Stack...
 Serverless: Checking Stack update progress...
 CloudFormation - UPDATE_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dynamoDb-dev
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMGetCentersRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPatientTableRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPostAdminLoginRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMGetCenterRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPutCenterRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMNurseTableRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPostCenterRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPatientTableRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPostAdminLoginRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPutCenterRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMGetCenterRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPostCenterRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMGetCentersRole
-CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMNurseTableRole
-CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMPostCenterRole
-CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMPutCenterRole
-CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMGetCentersRole
-CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMNurseTableRole
-CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMGetCenterRole
-CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMPostAdminLoginRole
-CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMPatientTableRole
-CloudFormation - CREATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
-CloudFormation - CREATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
-CloudFormation - CREATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
-CloudFormation - CREATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::IAM::Role - RPMPutCenterRole
+CloudFormation - UPDATE_IN_PROGRESS - AWS::IAM::Role - RPMPatientTableRole
+CloudFormation - UPDATE_IN_PROGRESS - AWS::IAM::Role - RPMGetCentersRole
+CloudFormation - UPDATE_IN_PROGRESS - AWS::IAM::Role - RPMGetCenterRole
+CloudFormation - UPDATE_IN_PROGRESS - AWS::IAM::Role - RPMPostCenterRole
+CloudFormation - UPDATE_IN_PROGRESS - AWS::IAM::Role - RPMPostAdminLoginRole
+CloudFormation - UPDATE_IN_PROGRESS - AWS::IAM::Role - RPMNurseTableRole
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
+CloudFormation - UPDATE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
+CloudFormation - UPDATE_COMPLETE - AWS::IAM::Role - RPMGetCentersRole
+CloudFormation - UPDATE_COMPLETE - AWS::IAM::Role - RPMPostCenterRole
+CloudFormation - UPDATE_COMPLETE - AWS::IAM::Role - RPMNurseTableRole
+CloudFormation - UPDATE_COMPLETE - AWS::IAM::Role - RPMPutCenterRole
+CloudFormation - UPDATE_COMPLETE - AWS::IAM::Role - RPMGetCenterRole
+CloudFormation - UPDATE_COMPLETE - AWS::IAM::Role - RPMPostAdminLoginRole
+CloudFormation - UPDATE_COMPLETE - AWS::IAM::Role - RPMPatientTableRole
+CloudFormation - UPDATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
+CloudFormation - UPDATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
+CloudFormation - UPDATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
+CloudFormation - UPDATE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
 CloudFormation - UPDATE_COMPLETE_CLEANUP_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dynamoDb-dev
+CloudFormation - DELETE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
+CloudFormation - DELETE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
+CloudFormation - DELETE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
+CloudFormation - DELETE_IN_PROGRESS - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
+CloudFormation - DELETE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringPatientTable
+CloudFormation - DELETE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringCenterTable
+CloudFormation - DELETE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringNurseTable
+CloudFormation - DELETE_COMPLETE - AWS::DynamoDB::Table - RemotePatientMonitoringTempLoginTable
 CloudFormation - UPDATE_COMPLETE - AWS::CloudFormation::Stack - remote-patient-monitoring-dynamoDb-dev
 Serverless: Stack update finished...
 Service Information
@@ -608,11 +603,6 @@ layers:
 
 Stack Outputs
 ServerlessDeploymentBucketName: remote-patient-monitorin-serverlessdeploymentbuck-1pczxswzrpxk7
-
-
-****************************************************************************
-Serverless: Update available. Run "npm install serverless@^2.40.0" to update
-****************************************************************************
 
 Serverless: Compiling with Typescript...
 Serverless: Using local tsconfig.json
@@ -641,17 +631,6 @@ Serverless:  - 'arn:aws:iam::#{AWS::AccountId}:role/RPMPatientTableRole-dev' => 
 Serverless:  - 'arn:aws:iam::#{AWS::AccountId}:role/RPMPatientTableRole-dev' => '{"Fn::Sub": "arn:aws:iam::${AWS::AccountId}:role/RPMPatientTableRole-dev"}'
 Serverless:  - 'arn:aws:iam::#{AWS::AccountId}:role/RPMPatientTableRole-dev' => '{"Fn::Sub": "arn:aws:iam::${AWS::AccountId}:role/RPMPatientTableRole-dev"}'
 Serverless:  - 'arn:aws:iam::#{AWS::AccountId}:role/RPMPatientTableRole-dev' => '{"Fn::Sub": "arn:aws:iam::${AWS::AccountId}:role/RPMPatientTableRole-dev"}'
-Serverless: Creating Stack...
-Serverless: Checking Stack create progress...
-CloudFormation - CREATE_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - ServerlessDeploymentBucket
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - ServerlessDeploymentBucket
-CloudFormation - CREATE_COMPLETE - AWS::S3::Bucket - ServerlessDeploymentBucket
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
-CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
-CloudFormation - CREATE_COMPLETE - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
-CloudFormation - CREATE_COMPLETE - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
-Serverless: Stack create finished...
 Serverless: Uploading CloudFormation file to S3...
 Serverless: Uploading artifacts...
 Serverless: Uploading service remote-patient-monitoring.zip file to S3 (4.32 MB)...
@@ -659,196 +638,133 @@ Serverless: Validating template...
 Serverless: Updating Stack...
 Serverless: Checking Stack update progress...
 CloudFormation - UPDATE_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostCenterLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetCentersLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostPatientLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostSendLoginURLPolicyLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - DeleteStatusLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostStatusLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetNurseLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PutCenterLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetStatusesLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetNursesLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostNurseLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PutNurseLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostAcceptPolicyLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostNurseLoginLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetPatientLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetPatientsLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostPatientLoginLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostAdminLoginLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetCenterLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PutPatientLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostInitializePatientLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetCentersLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostCenterLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetNursesLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - DeleteStatusLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostPatientLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - GetCentersLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostCenterLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostSendLoginURLPolicyLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetCenterLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostAdminLoginLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - GetNursesLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - DeleteStatusLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostSendLoginURLPolicyLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetStatusesLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostPatientLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - GetCenterLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostAdminLoginLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PutPatientLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostInitializePatientLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - GetStatusesLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PutPatientLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostInitializePatientLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetCentersLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostCenterLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetNursesLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - DeleteStatusLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostSendLoginURLPolicyLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetCenterLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostAdminLoginLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetCentersLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetStatusesLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PutPatientLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostCenterLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - GetCentersLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostInitializePatientLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - DeleteStatusLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetNursesLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostAdminLoginLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostSendLoginURLPolicyLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetStatusesLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetCenterLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostCenterLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PutPatientLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - DeleteStatusLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - GetNursesLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostAdminLoginLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostSendLoginURLPolicyLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - GetStatusesLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - GetCenterLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostInitializePatientLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostPatientLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PutPatientLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostInitializePatientLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersionTXVaRQ2VnaNdr6RYPsssBl4vFtuZNHFbxMF5CC8o
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersionsqaEO0xpmdyAtKZeQLhr3bPBxpA6fKnCXS5KWfw8k
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersionTXVaRQ2VnaNdr6RYPsssBl4vFtuZNHFbxMF5CC8o
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersion9jhyzxoGdg4tdaKlBdOQnnYkuRPfq1rPtTn8AbavY
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionpaIMQYN3G4SEzpEyfyaLlM5eBZNgEgfC9GxZxm1s
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAdminLoginLambdaVersionMSr4cxXN0CXX95wX6DDYz8lLTZzudoFKBwao3Z61k
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersion5qodiDAhryj5qUQjrPxrlUz3upRUsDFdiSSVx15TY
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersionp3BX1AHtmYKznhdoFq0D5t1Izely7uJ4bpLyGIaJPz4
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersionsqaEO0xpmdyAtKZeQLhr3bPBxpA6fKnCXS5KWfw8k
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCentersLambdaVersionTXVaRQ2VnaNdr6RYPsssBl4vFtuZNHFbxMF5CC8o
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersionXdOQKnXzJV6vUt9w9hVshS4uNk9OattpmwrJ0NJA2Q
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostCenterLambdaVersionsqaEO0xpmdyAtKZeQLhr3bPBxpA6fKnCXS5KWfw8k
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersion9jhyzxoGdg4tdaKlBdOQnnYkuRPfq1rPtTn8AbavY
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionpaIMQYN3G4SEzpEyfyaLlM5eBZNgEgfC9GxZxm1s
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLambdaVersion6TyV3X4bIOKcXvNfRcAWmg1KlLYi9qVPsz7MMZZeg9Q
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAdminLoginLambdaVersionMSr4cxXN0CXX95wX6DDYz8lLTZzudoFKBwao3Z61k
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersionp3BX1AHtmYKznhdoFq0D5t1Izely7uJ4bpLyGIaJPz4
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersion9jhyzxoGdg4tdaKlBdOQnnYkuRPfq1rPtTn8AbavY
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersion5qodiDAhryj5qUQjrPxrlUz3upRUsDFdiSSVx15TY
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostInitializePatientLambdaVersionT4FCmdCBFRIGLUAB2J3POhd1plXC0hL0BmP5wi3k
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetStatusesLambdaVersionpaIMQYN3G4SEzpEyfyaLlM5eBZNgEgfC9GxZxm1s
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutPatientLambdaVersionVy6VQ4JbfZGMDi1DDGh2bg0t8ZZD75zZ83SGlls8pc
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersionXdOQKnXzJV6vUt9w9hVshS4uNk9OattpmwrJ0NJA2Q
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostAdminLoginLambdaVersionMSr4cxXN0CXX95wX6DDYz8lLTZzudoFKBwao3Z61k
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - DeleteStatusLambdaVersionp3BX1AHtmYKznhdoFq0D5t1Izely7uJ4bpLyGIaJPz4
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLambdaVersion6TyV3X4bIOKcXvNfRcAWmg1KlLYi9qVPsz7MMZZeg9Q
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetNursesLambdaVersion5qodiDAhryj5qUQjrPxrlUz3upRUsDFdiSSVx15TY
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostPatientLambdaVersion6TyV3X4bIOKcXvNfRcAWmg1KlLYi9qVPsz7MMZZeg9Q
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostInitializePatientLambdaVersionT4FCmdCBFRIGLUAB2J3POhd1plXC0hL0BmP5wi3k
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutPatientLambdaVersionVy6VQ4JbfZGMDi1DDGh2bg0t8ZZD75zZ83SGlls8pc
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCenterLambdaVersionXdOQKnXzJV6vUt9w9hVshS4uNk9OattpmwrJ0NJA2Q
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostInitializePatientLambdaVersionT4FCmdCBFRIGLUAB2J3POhd1plXC0hL0BmP5wi3k
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutPatientLambdaVersionVy6VQ4JbfZGMDi1DDGh2bg0t8ZZD75zZ83SGlls8pc
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostNurseLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostAcceptPolicyLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PutNurseLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostNurseLoginLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetNurseLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PutCenterLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetPatientsLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostNurseLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - GetPatientLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostStatusLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostAcceptPolicyLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - PostPatientLoginLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PutNurseLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostNurseLoginLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - GetNurseLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - GetPatientLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - GetPatientsLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PutCenterLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostStatusLogGroup
-CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - PostPatientLoginLogGroup
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostAcceptPolicyLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientsLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostStatusLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PutCenterLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PutNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLoginLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLoginLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostAcceptPolicyLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientsLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostStatusLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PutCenterLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - GetNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PutNurseLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLoginLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - GetPatientsLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostAcceptPolicyLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLoginLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostStatusLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PutCenterLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PutNurseLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostNurseLoginLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - PostPatientLoginLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - GetPatientLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNurseLambdaVersionEAfWbGVzNrKFvPk2KZky0jPTDom3Z09Vi4xlZLI
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLambdaVersionqMFptQT7q86DEj2YWNTLvZ1PLop3ZVOIODA5jgRixKk
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostStatusLambdaVersionB2NQteRuUW7RCKU0EcvpnIP7MCwf5EZyx0OFM3U
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAcceptPolicyLambdaVersionp6PWoDO9Ztr8nNZJdFITyh5wanBvDfUddqVkUVgpFM
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientsLambdaVersionRhbUfJNT01fuj52kBeOvZWfyj7l1nPdLDGNt6Mvpgg
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNurseLambdaVersionEAfWbGVzNrKFvPk2KZky0jPTDom3Z09Vi4xlZLI
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersiongRn2TpGE04J9XPKxBpL8YgQGqcErolmOhy59Q389g
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLambdaVersionqMFptQT7q86DEj2YWNTLvZ1PLop3ZVOIODA5jgRixKk
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLoginLambdaVersionEcielb9uS4bcJSX4zAId9OlT0UCXx517I4oAPHh8
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetNurseLambdaVersionEAfWbGVzNrKFvPk2KZky0jPTDom3Z09Vi4xlZLI
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutNurseLambdaVersionHSXgjdtsss0ZWR80Ml2jSqgkjCHYSAnmYuVROUSE
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostStatusLambdaVersionB2NQteRuUW7RCKU0EcvpnIP7MCwf5EZyx0OFM3U
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersionhoGSNJ7XTH8X7jcNroYPHKhYchouMwyDnyn10m4fs
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLoginLambdaVersionbu34APtoojiWz3edzD88ewjvBnRmICD28Lh1Uw1lE
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostNurseLambdaVersionqMFptQT7q86DEj2YWNTLvZ1PLop3ZVOIODA5jgRixKk
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersiongRn2TpGE04J9XPKxBpL8YgQGqcErolmOhy59Q389g
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientsLambdaVersionRhbUfJNT01fuj52kBeOvZWfyj7l1nPdLDGNt6Mvpgg
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostStatusLambdaVersionB2NQteRuUW7RCKU0EcvpnIP7MCwf5EZyx0OFM3U
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLoginLambdaVersionEcielb9uS4bcJSX4zAId9OlT0UCXx517I4oAPHh8
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutNurseLambdaVersionHSXgjdtsss0ZWR80Ml2jSqgkjCHYSAnmYuVROUSE
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAcceptPolicyLambdaVersionp6PWoDO9Ztr8nNZJdFITyh5wanBvDfUddqVkUVgpFM
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutCenterLambdaVersiongRn2TpGE04J9XPKxBpL8YgQGqcErolmOhy59Q389g
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLoginLambdaVersionbu34APtoojiWz3edzD88ewjvBnRmICD28Lh1Uw1lE
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetPatientsLambdaVersionRhbUfJNT01fuj52kBeOvZWfyj7l1nPdLDGNt6Mvpgg
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutNurseLambdaVersionHSXgjdtsss0ZWR80Ml2jSqgkjCHYSAnmYuVROUSE
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersionhoGSNJ7XTH8X7jcNroYPHKhYchouMwyDnyn10m4fs
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostAcceptPolicyLambdaVersionp6PWoDO9Ztr8nNZJdFITyh5wanBvDfUddqVkUVgpFM
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostPatientLoginLambdaVersionbu34APtoojiWz3edzD88ewjvBnRmICD28Lh1Uw1lE
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostNurseLoginLambdaVersionEcielb9uS4bcJSX4zAId9OlT0UCXx517I4oAPHh8
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetPatientLambdaVersionhoGSNJ7XTH8X7jcNroYPHKhYchouMwyDnyn10m4fs
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostAcceptPolicyLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostSendLoginURLPolicyLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCentersLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetNurseLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostStatusLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutNurseLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientsLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCenterLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLoginLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLoginLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostAdminLoginLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutPatientLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - DeleteStatusLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetStatusesLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostInitializePatientLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetNursesLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutCenterLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostCenterLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostAcceptPolicyLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetNurseLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostSendLoginURLPolicyLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetPatientLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetNursesLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PutPatientLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetPatientsLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostStatusLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - DeleteStatusLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetCenterLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetStatusesLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostNurseLoginLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostPatientLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetCentersLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PutNurseLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostInitializePatientLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostCenterLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostPatientLoginLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostAdminLoginLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PutCenterLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostNurseLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersion7UlIKkbSPSKR4PCiOOei9kPEbsACTkDvLmT1OXnOqRQ
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNurseLambdaVersionEM5AvYeg3X46UHbmURosvvRbrfuVk4cIksAVxo
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAcceptPolicyLambdaVersion1xY8VLidcUOTfQAmnpF95mDLqbo7viJo9mkqlnh6Da8
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersionnsx3RumwbpJyo3w5m2doDFzN0aR5PfPVyguP1o8Yww
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersion7UlIKkbSPSKR4PCiOOei9kPEbsACTkDvLmT1OXnOqRQ
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNurseLambdaVersionEM5AvYeg3X46UHbmURosvvRbrfuVk4cIksAVxo
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersioneGAGM6jYPvi6Z0SVELIGLobUREwmM1OOtAjzFCLXXQ
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetPatientLambdaVersion7UlIKkbSPSKR4PCiOOei9kPEbsACTkDvLmT1OXnOqRQ
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersionnsx3RumwbpJyo3w5m2doDFzN0aR5PfPVyguP1o8Yww
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAcceptPolicyLambdaVersion1xY8VLidcUOTfQAmnpF95mDLqbo7viJo9mkqlnh6Da8
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetNurseLambdaVersionEM5AvYeg3X46UHbmURosvvRbrfuVk4cIksAVxo
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersionnsx3RumwbpJyo3w5m2doDFzN0aR5PfPVyguP1o8Yww
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutNurseLambdaVersionoyp5tfFRhgmdeLhfnzxePZWspCw4y19ppdN6qf9IgM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutPatientLambdaVersionngDX6QczyedNVfucxA2zvGtomSpdBuicwXRXxa1iQQU
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLoginLambdaVersion3x1Ky5bVDbSoq4lVi7OVokNZOXKedKrz7HgMNV8DFI
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostAcceptPolicyLambdaVersion1xY8VLidcUOTfQAmnpF95mDLqbo7viJo9mkqlnh6Da8
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersionszfvoKyUNOSSq60ZYgzjkQwOeTzHO1cyuBUuF3UXMkc
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersioneGAGM6jYPvi6Z0SVELIGLobUREwmM1OOtAjzFCLXXQ
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostStatusLambdaVersionNTtQisjTPNl1ubxSLCntSkhRWgcsAiHC8HiteXkdCUE
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLambdaVersion6Yy2JxsHkGKZMERtI2EQkozCcVRfJPAynNhWHCNU
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionZpf0LME1WgK8JdaovniSDXr53BPU3TNdND8E3L5odA
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientsLambdaVersionGjygCmspO1PcQ12OXyQCPWI3wLtsP2vIjUavOG5a1E
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersionm1kFQgM7Fhc7nbmbq6ED26sCJdSuZ3XFTGi5x6RcPc
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersion8yRB8WrKcjZeizRWiReS3IkusX0CwIvwJ9KtI3N8KbM
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetNursesLambdaVersioneGAGM6jYPvi6Z0SVELIGLobUREwmM1OOtAjzFCLXXQ
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAdminLoginLambdaVersion0Dbavm0iVW5z7Ty413TaeKcesxzXXm5fYOvvGylWhA
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostInitializePatientLambdaVersionEZjzaAgPGDdKImDBrgOEjoMpzfVS3Zap7cQ5GXNa44U
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLoginLambdaVersion9R7WDmYOSmBGIxkvgUdAoQIiZxEKOO4UCyzMx9WiNIk
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutNurseLambdaVersionoyp5tfFRhgmdeLhfnzxePZWspCw4y19ppdN6qf9IgM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutPatientLambdaVersionngDX6QczyedNVfucxA2zvGtomSpdBuicwXRXxa1iQQU
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersionbVdjs4UHH2jKVVNLu20XmWH52le8t5IRI2rEJv56g
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersionv4hDxApMOJ6DztAPnoxq7s5itsW1Kj1jrdqgqe7oxLM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLambdaVersionRAwc0sQgWxMmlxlcxNDRxfabuRnJz3DbTAhB1DniQA
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersionszfvoKyUNOSSq60ZYgzjkQwOeTzHO1cyuBUuF3UXMkc
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLoginLambdaVersion3x1Ky5bVDbSoq4lVi7OVokNZOXKedKrz7HgMNV8DFI
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutPatientLambdaVersionngDX6QczyedNVfucxA2zvGtomSpdBuicwXRXxa1iQQU
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostStatusLambdaVersionNTtQisjTPNl1ubxSLCntSkhRWgcsAiHC8HiteXkdCUE
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionZpf0LME1WgK8JdaovniSDXr53BPU3TNdND8E3L5odA
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutNurseLambdaVersionoyp5tfFRhgmdeLhfnzxePZWspCw4y19ppdN6qf9IgM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientsLambdaVersionGjygCmspO1PcQ12OXyQCPWI3wLtsP2vIjUavOG5a1E
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersion8yRB8WrKcjZeizRWiReS3IkusX0CwIvwJ9KtI3N8KbM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLambdaVersion6Yy2JxsHkGKZMERtI2EQkozCcVRfJPAynNhWHCNU
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersionm1kFQgM7Fhc7nbmbq6ED26sCJdSuZ3XFTGi5x6RcPc
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - DeleteStatusLambdaVersionszfvoKyUNOSSq60ZYgzjkQwOeTzHO1cyuBUuF3UXMkc
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostNurseLoginLambdaVersion3x1Ky5bVDbSoq4lVi7OVokNZOXKedKrz7HgMNV8DFI
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostInitializePatientLambdaVersionEZjzaAgPGDdKImDBrgOEjoMpzfVS3Zap7cQ5GXNa44U
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLoginLambdaVersion9R7WDmYOSmBGIxkvgUdAoQIiZxEKOO4UCyzMx9WiNIk
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostStatusLambdaVersionNTtQisjTPNl1ubxSLCntSkhRWgcsAiHC8HiteXkdCUE
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetStatusesLambdaVersionZpf0LME1WgK8JdaovniSDXr53BPU3TNdND8E3L5odA
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetPatientsLambdaVersionGjygCmspO1PcQ12OXyQCPWI3wLtsP2vIjUavOG5a1E
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAdminLoginLambdaVersion0Dbavm0iVW5z7Ty413TaeKcesxzXXm5fYOvvGylWhA
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostCenterLambdaVersion8yRB8WrKcjZeizRWiReS3IkusX0CwIvwJ9KtI3N8KbM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersionbVdjs4UHH2jKVVNLu20XmWH52le8t5IRI2rEJv56g
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersionv4hDxApMOJ6DztAPnoxq7s5itsW1Kj1jrdqgqe7oxLM
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostPatientLambdaVersion6Yy2JxsHkGKZMERtI2EQkozCcVRfJPAynNhWHCNU
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCenterLambdaVersionm1kFQgM7Fhc7nbmbq6ED26sCJdSuZ3XFTGi5x6RcPc
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLambdaVersionRAwc0sQgWxMmlxlcxNDRxfabuRnJz3DbTAhB1DniQA
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostInitializePatientLambdaVersionEZjzaAgPGDdKImDBrgOEjoMpzfVS3Zap7cQ5GXNa44U
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostPatientLoginLambdaVersion9R7WDmYOSmBGIxkvgUdAoQIiZxEKOO4UCyzMx9WiNIk
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostAdminLoginLambdaVersion0Dbavm0iVW5z7Ty413TaeKcesxzXXm5fYOvvGylWhA
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCentersLambdaVersionv4hDxApMOJ6DztAPnoxq7s5itsW1Kj1jrdqgqe7oxLM
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutCenterLambdaVersionbVdjs4UHH2jKVVNLu20XmWH52le8t5IRI2rEJv56g
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostNurseLambdaVersionRAwc0sQgWxMmlxlcxNDRxfabuRnJz3DbTAhB1DniQA
 CloudFormation - UPDATE_COMPLETE_CLEANUP_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostInitializePatientLambdaVersionT4FCmdCBFRIGLUAB2J3POhd1plXC0hL0BmP5wi3k
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetCentersLambdaVersionTXVaRQ2VnaNdr6RYPsssBl4vFtuZNHFbxMF5CC8o
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostPatientLambdaVersion6TyV3X4bIOKcXvNfRcAWmg1KlLYi9qVPsz7MMZZeg9Q
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetNurseLambdaVersionEAfWbGVzNrKFvPk2KZky0jPTDom3Z09Vi4xlZLI
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetCenterLambdaVersionXdOQKnXzJV6vUt9w9hVshS4uNk9OattpmwrJ0NJA2Q
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostNurseLoginLambdaVersionEcielb9uS4bcJSX4zAId9OlT0UCXx517I4oAPHh8
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PutCenterLambdaVersiongRn2TpGE04J9XPKxBpL8YgQGqcErolmOhy59Q389g
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetNursesLambdaVersion5qodiDAhryj5qUQjrPxrlUz3upRUsDFdiSSVx15TY
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PutPatientLambdaVersionVy6VQ4JbfZGMDi1DDGh2bg0t8ZZD75zZ83SGlls8pc
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostNurseLambdaVersionqMFptQT7q86DEj2YWNTLvZ1PLop3ZVOIODA5jgRixKk
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - DeleteStatusLambdaVersionp3BX1AHtmYKznhdoFq0D5t1Izely7uJ4bpLyGIaJPz4
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostCenterLambdaVersionsqaEO0xpmdyAtKZeQLhr3bPBxpA6fKnCXS5KWfw8k
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostStatusLambdaVersionB2NQteRuUW7RCKU0EcvpnIP7MCwf5EZyx0OFM3U
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostPatientLoginLambdaVersionbu34APtoojiWz3edzD88ewjvBnRmICD28Lh1Uw1lE
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersion9jhyzxoGdg4tdaKlBdOQnnYkuRPfq1rPtTn8AbavY
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PutNurseLambdaVersionHSXgjdtsss0ZWR80Ml2jSqgkjCHYSAnmYuVROUSE
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostAcceptPolicyLambdaVersionp6PWoDO9Ztr8nNZJdFITyh5wanBvDfUddqVkUVgpFM
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostAdminLoginLambdaVersionMSr4cxXN0CXX95wX6DDYz8lLTZzudoFKBwao3Z61k
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetStatusesLambdaVersionpaIMQYN3G4SEzpEyfyaLlM5eBZNgEgfC9GxZxm1s
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetPatientLambdaVersionhoGSNJ7XTH8X7jcNroYPHKhYchouMwyDnyn10m4fs
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetPatientsLambdaVersionRhbUfJNT01fuj52kBeOvZWfyj7l1nPdLDGNt6Mvpgg
 CloudFormation - UPDATE_COMPLETE - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
 Serverless: Stack update finished...
 Service Information
@@ -887,33 +803,28 @@ layers:
   None
 
 Stack Outputs
-PostNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postNurse-dev:1
-GetNursesLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getNurses-dev:1
-PostSendLoginURLPolicyLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postSendLoginURL-dev:1
-GetPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getPatient-dev:1
-PostAdminLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postAdminLogin-dev:1
-GetCentersLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getCenters-dev:1
-PostInitializePatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postInitializePatient-dev:1
-GetStatusesLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getStatuses-dev:1
-PostCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postCenter-dev:1
-DeleteStatusLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-deleteStatus-dev:1
+PostNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postNurse-dev:2
+GetNursesLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getNurses-dev:3
+PostSendLoginURLPolicyLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postSendLoginURL-dev:2
+GetPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getPatient-dev:3
+PostAdminLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postAdminLogin-dev:2
+GetCentersLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getCenters-dev:3
+PostInitializePatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postInitializePatient-dev:2
+GetStatusesLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getStatuses-dev:3
+PostCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postCenter-dev:3
+DeleteStatusLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-deleteStatus-dev:3
 ServerlessDeploymentBucketName: remote-patient-monitorin-serverlessdeploymentbuck-14jejnr0z9jc6
-PostStatusLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postStatus-dev:1
-PostPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postPatient-dev:1
-PutCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putCenter-dev:1
-GetCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getCenter-dev:1
-GetPatientsLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getPatients-dev:1
-PostAcceptPolicyLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postAcceptPolicy-dev:1
-PutNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putNurse-dev:1
-PutPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putPatient-dev:1
-GetNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getNurse-dev:1
-PostNurseLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postNurseLogin-dev:1
-PostPatientLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postPatientLogin-dev:1
-
-
-***********************************************************************************************
-Serverless: Announcing Metrics, CI/CD, Secrets and more built into Serverless Framework. Run "serverless login" to activate for free..
-***********************************************************************************************
+PostStatusLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postStatus-dev:2
+PostPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postPatient-dev:2
+PutCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putCenter-dev:3
+GetCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getCenter-dev:3
+GetPatientsLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getPatients-dev:2
+PostAcceptPolicyLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postAcceptPolicy-dev:2
+PutNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putNurse-dev:2
+PutPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putPatient-dev:2
+GetNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getNurse-dev:2
+PostNurseLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postNurseLogin-dev:2
+PostPatientLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postPatientLogin-dev:2
 
 create swagger config for dev
 Serverless: Compiling with Typescript...
@@ -1003,241 +914,381 @@ Serverless: Validating template...
 Serverless: Updating Stack...
 Serverless: Checking Stack update progress...
 CloudFormation - UPDATE_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientLoginApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientApiPermission
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCentersLambdaFunction
 CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - SwaggerBucket
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMPatientUserPool
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMAdminUserPool
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostSendLoginURLPermission
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostCenterLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutCenterApiPermission
 CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetNursesApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostStatusApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetPatientsApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostInitializePatientApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseLoginApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostAdminLoginApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCentersApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GettNurseApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GettPatientApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMNurseUserPool
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostCenterApiPermission
 CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - DeleteStatusApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutPatientApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientLoginApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostSendLoginURLPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutCenterApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCenterApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostInitializePatientApiPermission
 CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetNursesApiPermission
 CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetStatusesApiPermission
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - DeleteStatusLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutCenterApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GettPatientApiPermission
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetStatusesLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostStatusApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientLoginApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostCenterApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostSendLoginURLPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCentersApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseLoginApiPermission
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCenterLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - DeleteStatusApiPermission
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCentersLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMPatientUserPool
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetStatusesApiPermission
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutCenterLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutCenterApiPermission
 CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetPatientsApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCenterApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostAdminLoginApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostInitializePatientApiPermission
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostCenterLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseLoginApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostSendLoginURLPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutPatientApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostStatusApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutNurseApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMAdminUserPool
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientLoginApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetPatientsApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCenterApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCentersApiPermission
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientLambdaFunction
 CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostAdminLoginApiPermission
 CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetNursesLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutPatientApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetStatusesApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - DeleteStatusApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseLoginApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutNurseApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostInitializePatientApiPermission
 CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GettNurseApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutNurseApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostCenterApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCentersApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostStatusApiPermission
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetStatusesLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetCenterApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GettPatientApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GetStatusesApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutNurseApiPermission
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - DeleteStatusLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GettPatientApiPermission
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCenterLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostCenterApiPermission
-CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMNurseUserPool
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutCenterLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PutPatientApiPermission
 CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - SwaggerBucket
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetCentersLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostCenterLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetNursesLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetStatusesLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetCenterLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetPatientLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - GettNurseApiPermission
 CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - DeleteStatusLambdaFunction
-CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMPatientUserPool
-CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMAdminUserPool
 CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PutCenterLambdaFunction
-CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPool - RPMPatientUserPool
-CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPool - RPMAdminUserPool
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersionEgA66WnAPij0hEfpmg1dX967EPsofHbLkQBERE8xms
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersionLR5xfrOVmsjvLFFbjFVr8Sn25Zdjy7plqtIYqN6z0
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersionr3nNkWhQMh2zRJdjJzlsq3Zz6mBZogvxWF4GFhh60
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionVzUaBbGeAqMUO5DhsbTaUY4fNKh0yUN22EEU5kKHqc
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersionLR5xfrOVmsjvLFFbjFVr8Sn25Zdjy7plqtIYqN6z0
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersionEgA66WnAPij0hEfpmg1dX967EPsofHbLkQBERE8xms
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersiond0lAOOZhw6inXTgStGpZd00llPgngmgwvXw2vpvcWMc
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersiongwaPypRbbsNfEQwqgrikNqz4RHAJilc0gThSx1K4Q
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersionr3nNkWhQMh2zRJdjJzlsq3Zz6mBZogvxWF4GFhh60
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersionNEL7Xa79356t9ktb7gA5hvVXutHgqZofy0Y82dyvw
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCentersLambdaVersionLR5xfrOVmsjvLFFbjFVr8Sn25Zdjy7plqtIYqN6z0
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionVzUaBbGeAqMUO5DhsbTaUY4fNKh0yUN22EEU5kKHqc
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostCenterLambdaVersionEgA66WnAPij0hEfpmg1dX967EPsofHbLkQBERE8xms
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetNursesLambdaVersionr3nNkWhQMh2zRJdjJzlsq3Zz6mBZogvxWF4GFhh60
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersion6qG7BLCCG442b9tsIrtz86Xtwl2aJuu04KnwMRxenxY
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersiond0lAOOZhw6inXTgStGpZd00llPgngmgwvXw2vpvcWMc
-CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - PatientUserPoolDomain
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetStatusesLambdaVersionVzUaBbGeAqMUO5DhsbTaUY4fNKh0yUN22EEU5kKHqc
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersionNEL7Xa79356t9ktb7gA5hvVXutHgqZofy0Y82dyvw
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersiongwaPypRbbsNfEQwqgrikNqz4RHAJilc0gThSx1K4Q
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetPatientLambdaVersiond0lAOOZhw6inXTgStGpZd00llPgngmgwvXw2vpvcWMc
-CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - AdminUserPoolDomain
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCenterLambdaVersiongwaPypRbbsNfEQwqgrikNqz4RHAJilc0gThSx1K4Q
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - DeleteStatusLambdaVersionNEL7Xa79356t9ktb7gA5hvVXutHgqZofy0Y82dyvw
-CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersion6qG7BLCCG442b9tsIrtz86Xtwl2aJuu04KnwMRxenxY
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetStatusesLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostCenterLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetPatientLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetCenterLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetNursesLambdaFunction
 CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMNurseUserPool
-CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutCenterLambdaVersion6qG7BLCCG442b9tsIrtz86Xtwl2aJuu04KnwMRxenxY
 CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPool - RPMNurseUserPool
-CloudFormation - CREATE_FAILED - AWS::Cognito::UserPoolDomain - PatientUserPoolDomain
-CloudFormation - CREATE_FAILED - AWS::Cognito::UserPoolDomain - AdminUserPoolDomain
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostCenterApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GetCenterApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GetPatientsApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostSendLoginURLPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostStatusApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PutCenterApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - DeleteStatusApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostInitializePatientApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GettPatientApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GetNursesApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostPatientApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PutPatientApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostAdminLoginApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GetStatusesApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GetCentersApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PutNurseApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GettNurseApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostPatientLoginApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostNurseLoginApiPermission
-CloudFormation - CREATE_FAILED - AWS::S3::Bucket - SwaggerBucket
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostNurseApiPermission
-CloudFormation - UPDATE_ROLLBACK_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - DeleteStatusLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostCenterLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCenterLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetNursesLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetCentersLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutCenterLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientLambdaFunction
-CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetStatusesLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - DeleteStatusLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostCenterLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMAdminUserPool
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPool - RPMAdminUserPool
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPool - RPMPatientUserPool
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPool - RPMPatientUserPool
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionjpP1o4tCmLmog6CxgxHsSC4ATKOpdQspxuCp6gC0
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersion6hSAVfNJoWSnGQM1AhUSRgWkQ1xSmnwUyGyBY3pQo
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersioncA6TylVo8ZhFVY3EETHzLhYvv8CuBbEkLo2oly97W58
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersionzDLkoTWiKqNfmHIti7SV1yUd19OiMxhcJzHsffbiQM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetStatusesLambdaVersionjpP1o4tCmLmog6CxgxHsSC4ATKOpdQspxuCp6gC0
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersionVdQL3SJhOyOJ4X4mxHpqiA1kbUXDIEhLtUrlTe0x1Y
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - DeleteStatusLambdaVersion6hSAVfNJoWSnGQM1AhUSRgWkQ1xSmnwUyGyBY3pQo
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersionZT2Saw1zySW8js2xc7mXY6f7H4R9SGAqwJwRpZswc
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetStatusesLambdaVersionjpP1o4tCmLmog6CxgxHsSC4ATKOpdQspxuCp6gC0
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutCenterLambdaVersioncA6TylVo8ZhFVY3EETHzLhYvv8CuBbEkLo2oly97W58
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersionsQMkCovy25Lf2RYqnKRIPcckQqt6PrCyOSo5TCkaR4Y
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - DeleteStatusLambdaVersion6hSAVfNJoWSnGQM1AhUSRgWkQ1xSmnwUyGyBY3pQo
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCenterLambdaVersionzDLkoTWiKqNfmHIti7SV1yUd19OiMxhcJzHsffbiQM
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutCenterLambdaVersioncA6TylVo8ZhFVY3EETHzLhYvv8CuBbEkLo2oly97W58
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostCenterLambdaVersionVdQL3SJhOyOJ4X4mxHpqiA1kbUXDIEhLtUrlTe0x1Y
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientLambdaVersionZT2Saw1zySW8js2xc7mXY6f7H4R9SGAqwJwRpZswc
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - NurseUserPoolDomain
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCenterLambdaVersionzDLkoTWiKqNfmHIti7SV1yUd19OiMxhcJzHsffbiQM
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostCenterLambdaVersionVdQL3SJhOyOJ4X4mxHpqiA1kbUXDIEhLtUrlTe0x1Y
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetPatientLambdaVersionZT2Saw1zySW8js2xc7mXY6f7H4R9SGAqwJwRpZswc
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNursesLambdaVersionsQMkCovy25Lf2RYqnKRIPcckQqt6PrCyOSo5TCkaR4Y
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - AdminUserPoolDomain
 CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetCentersLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetCenterLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetStatusesLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetNursesLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetPatientLambdaFunction
-CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PutCenterLambdaFunction
-CloudFormation - UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PutCenterApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - GetStatusesApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostAdminLoginApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::S3::Bucket - SwaggerBucket
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PutNurseApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PutPatientApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - GettNurseApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - GetCentersApiPermission
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetStatusesLambdaVersionVzUaBbGeAqMUO5DhsbTaUY4fNKh0yUN22EEU5kKHqc
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - GetNursesApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostNurseLoginApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Cognito::UserPool - RPMNurseUserPool
-CloudFormation - DELETE_COMPLETE - AWS::Cognito::UserPoolDomain - AdminUserPoolDomain
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostCenterApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostInitializePatientApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - DeleteStatusApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostSendLoginURLPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - GetPatientsApiPermission
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetNursesLambdaVersionr3nNkWhQMh2zRJdjJzlsq3Zz6mBZogvxWF4GFhh60
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostStatusApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - GetCenterApiPermission
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetPatientLambdaVersiond0lAOOZhw6inXTgStGpZd00llPgngmgwvXw2vpvcWMc
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - DeleteStatusLambdaVersionNEL7Xa79356t9ktb7gA5hvVXutHgqZofy0Y82dyvw
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetCentersLambdaVersionLR5xfrOVmsjvLFFbjFVr8Sn25Zdjy7plqtIYqN6z0
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostCenterLambdaVersionEgA66WnAPij0hEfpmg1dX967EPsofHbLkQBERE8xms
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - GettPatientApiPermission
-CloudFormation - DELETE_IN_PROGRESS - AWS::Lambda::Permission - PostPatientLoginApiPermission
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PutCenterLambdaVersion6qG7BLCCG442b9tsIrtz86Xtwl2aJuu04KnwMRxenxY
-CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetCenterLambdaVersiongwaPypRbbsNfEQwqgrikNqz4RHAJilc0gThSx1K4Q
-CloudFormation - DELETE_COMPLETE - AWS::Cognito::UserPoolDomain - PatientUserPoolDomain
-CloudFormation - DELETE_IN_PROGRESS - AWS::Cognito::UserPool - RPMAdminUserPool
-CloudFormation - DELETE_COMPLETE - AWS::S3::Bucket - SwaggerBucket
-CloudFormation - DELETE_IN_PROGRESS - AWS::Cognito::UserPool - RPMPatientUserPool
-CloudFormation - DELETE_COMPLETE - AWS::Cognito::UserPool - RPMNurseUserPool
-CloudFormation - DELETE_COMPLETE - AWS::Cognito::UserPool - RPMAdminUserPool
-CloudFormation - DELETE_COMPLETE - AWS::Cognito::UserPool - RPMPatientUserPool
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostAdminLoginApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PutCenterApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PutPatientApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - GetStatusesApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PutNurseApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - GettNurseApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostNurseApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - GetCentersApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - GetNursesApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostNurseLoginApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostSendLoginURLPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostStatusApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - GetCenterApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - GetPatientsApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostInitializePatientApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostPatientApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostPatientLoginApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - PostCenterApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - GettPatientApiPermission
-CloudFormation - DELETE_COMPLETE - AWS::Lambda::Permission - DeleteStatusApiPermission
-CloudFormation - UPDATE_ROLLBACK_COMPLETE - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
-Serverless: Operation failed!
-Serverless: View the full error output: https://ap-northeast-1.console.aws.amazon.com/cloudformation/home?region=ap-northeast-1#/stack/detail?stackId=arn%3Aaws%3Acloudformation%3Aap-northeast-1%3A331693148708%3Astack%2Fremote-patient-monitoring-dev%2Fe2fe0c20-aef6-11eb-999c-061d271b7a1f
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetNursesLambdaVersionsQMkCovy25Lf2RYqnKRIPcckQqt6PrCyOSo5TCkaR4Y
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - PatientUserPoolDomain
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - NurseUserPoolDomain
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - AdminUserPoolDomain
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPoolDomain - NurseUserPoolDomain
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPoolDomain - AdminUserPoolDomain
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolDomain - PatientUserPoolDomain
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPoolDomain - PatientUserPoolDomain
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersion1NnSGczRsrgoKCNG0XCSyfRKCV6iN6TPGK4KthgJs
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetCentersLambdaVersion1NnSGczRsrgoKCNG0XCSyfRKCV6iN6TPGK4KthgJs
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - GetNursesApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - GettPatientApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostCenterApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetCentersLambdaVersion1NnSGczRsrgoKCNG0XCSyfRKCV6iN6TPGK4KthgJs
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostPatientApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PutCenterApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - GetStatusesApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - DeleteStatusApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostNurseApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostStatusApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostSendLoginURLPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostNurseLoginApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - GetCenterApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - GetPatientsApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostPatientLoginApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - GetCentersApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostAdminLoginApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PutPatientApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostInitializePatientApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PutNurseApiPermission
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - GettNurseApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::ApiGateway::RestApi - ApiGatewayRestApi
+CloudFormation - CREATE_IN_PROGRESS - AWS::ApiGateway::RestApi - ApiGatewayRestApi
+CloudFormation - CREATE_COMPLETE - AWS::S3::Bucket - SwaggerBucket
+CloudFormation - CREATE_COMPLETE - AWS::ApiGateway::RestApi - ApiGatewayRestApi
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Permission - PostAcceptPolicyApiPermission
+CloudFormation - CREATE_IN_PROGRESS - AWS::CloudFront::CloudFrontOriginAccessIdentity - SwaggerDistributionOAI
+CloudFormation - CREATE_IN_PROGRESS - AWS::ApiGateway::Deployment - ApiGatewayDeployment
+CloudFormation - CREATE_IN_PROGRESS - AWS::CloudFront::CloudFrontOriginAccessIdentity - SwaggerDistributionOAI
+CloudFormation - CREATE_COMPLETE - AWS::CloudFront::CloudFrontOriginAccessIdentity - SwaggerDistributionOAI
+CloudFormation - CREATE_IN_PROGRESS - AWS::ApiGateway::Deployment - ApiGatewayDeployment
+CloudFormation - CREATE_COMPLETE - AWS::ApiGateway::Deployment - ApiGatewayDeployment
+CloudFormation - CREATE_IN_PROGRESS - AWS::CloudFront::Distribution - SwaggerDistribution
+CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - SwaggerBucketCloudFrontAccessPolicy
+CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - SwaggerBucketCloudFrontAccessPolicy
+CloudFormation - CREATE_COMPLETE - AWS::S3::BucketPolicy - SwaggerBucketCloudFrontAccessPolicy
+CloudFormation - CREATE_IN_PROGRESS - AWS::CloudFront::Distribution - SwaggerDistribution
+CloudFormation - CREATE_COMPLETE - AWS::CloudFront::Distribution - SwaggerDistribution
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolClient - RPMAdminAppClient
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolClient - RPMPatientAppClient
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolClient - RPMNurseAppClient
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolClient - RPMAdminAppClient
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolClient - RPMPatientAppClient
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPoolClient - RPMAdminAppClient
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPoolClient - RPMPatientAppClient
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::UserPoolClient - RPMNurseAppClient
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::UserPoolClient - RPMNurseAppClient
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPool - RPMAdminIdentityProvider
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPool - RPMPatientIdentityProvider
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostAdminLoginLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostSendLoginURLPolicyLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostInitializePatientLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPool - RPMNurseIdentityProvider
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutPatientLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostPatientLoginLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetPatientsLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostAcceptPolicyLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PutNurseLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostStatusLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - GetNurseLambdaFunction
+CloudFormation - UPDATE_IN_PROGRESS - AWS::Lambda::Function - PostNurseLoginLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostAdminLoginLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostInitializePatientLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPool - RPMAdminIdentityProvider
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostSendLoginURLPolicyLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PutPatientLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostPatientLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostNurseLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostPatientLoginLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostAcceptPolicyLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetPatientsLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PutNurseLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostStatusLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPool - RPMPatientIdentityProvider
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - PostNurseLoginLambdaFunction
+CloudFormation - UPDATE_COMPLETE - AWS::Lambda::Function - GetNurseLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPool - RPMNurseIdentityProvider
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::IdentityPool - RPMAdminIdentityProvider
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::IdentityPool - RPMPatientIdentityProvider
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::IdentityPool - RPMNurseIdentityProvider
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAdminLoginLambdaVersionUiOTNAoUajiDCgwQsYEbn0Q08g8oboSmtWWOBVOvIU
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostInitializePatientLambdaVersionkQw0y3QFJ1hQUti2gmY2yTezBQNthYHOVirwXOkpM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLoginLambdaVersionVTcV4oVVoz8Mm6LVDnl18gOmyc6hgx3VmEBSvX0Pk
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLambdaVersionFmz9HjB5Qg6KLbkY2pFjKYP459l4OWd1HLSJULDCA
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersionoAQtfvz40vQHNXl4iFEecm5F4ImpelmALtp9BJNWqyg
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLambdaVersionkpouVHwVbn17S05f4hftIEDrOfP8luFxmhlWTzXvUs
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutNurseLambdaVersionfFxI5XctM30IJs7vYEl1iwofmTE1AoPcNp2thwhM6Y0
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLoginLambdaVersionJxwfSz3zwnybpqt4j584ZS2zz8JfBsvXlX0Fnbdk
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAcceptPolicyLambdaVersionGDii8Ua7tMK8zIpuOvhzERePQlnVpwVs08MlrrzcA8
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutPatientLambdaVersionz1mgRDk8DP3eYNoTtx8L6bww8lMp6bMBDdNdVajA
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostStatusLambdaVersionJclPXGlf0J18dQKT5o7CI651WyOXbeqbROIxoGSZ8uM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAdminLoginLambdaVersionUiOTNAoUajiDCgwQsYEbn0Q08g8oboSmtWWOBVOvIU
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostInitializePatientLambdaVersionkQw0y3QFJ1hQUti2gmY2yTezBQNthYHOVirwXOkpM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLoginLambdaVersionVTcV4oVVoz8Mm6LVDnl18gOmyc6hgx3VmEBSvX0Pk
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientsLambdaVersionf2QeaOoEkNRNHoVFdcmESZcdMdh94iwkliJR3eoT7LE
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNurseLambdaVersioncLTnW21ymxJT78st9UcJ6FtmTtWjfrcmDalAdk1uc
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLambdaVersionFmz9HjB5Qg6KLbkY2pFjKYP459l4OWd1HLSJULDCA
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersionoAQtfvz40vQHNXl4iFEecm5F4ImpelmALtp9BJNWqyg
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostPatientLambdaVersionkpouVHwVbn17S05f4hftIEDrOfP8luFxmhlWTzXvUs
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostInitializePatientLambdaVersionkQw0y3QFJ1hQUti2gmY2yTezBQNthYHOVirwXOkpM
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMAdminAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostAdminLoginLambdaVersionUiOTNAoUajiDCgwQsYEbn0Q08g8oboSmtWWOBVOvIU
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostPatientLoginLambdaVersionVTcV4oVVoz8Mm6LVDnl18gOmyc6hgx3VmEBSvX0Pk
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostAcceptPolicyLambdaVersionGDii8Ua7tMK8zIpuOvhzERePQlnVpwVs08MlrrzcA8
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutPatientLambdaVersionz1mgRDk8DP3eYNoTtx8L6bww8lMp6bMBDdNdVajA
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostPatientLambdaVersionkpouVHwVbn17S05f4hftIEDrOfP8luFxmhlWTzXvUs
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostNurseLoginLambdaVersionJxwfSz3zwnybpqt4j584ZS2zz8JfBsvXlX0Fnbdk
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PostStatusLambdaVersionJclPXGlf0J18dQKT5o7CI651WyOXbeqbROIxoGSZ8uM
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersionoAQtfvz40vQHNXl4iFEecm5F4ImpelmALtp9BJNWqyg
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPatientAuthRole
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - PutNurseLambdaVersionfFxI5XctM30IJs7vYEl1iwofmTE1AoPcNp2thwhM6Y0
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostNurseLambdaVersionFmz9HjB5Qg6KLbkY2pFjKYP459l4OWd1HLSJULDCA
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMAdminAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostAcceptPolicyLambdaVersionGDii8Ua7tMK8zIpuOvhzERePQlnVpwVs08MlrrzcA8
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetPatientsLambdaVersionf2QeaOoEkNRNHoVFdcmESZcdMdh94iwkliJR3eoT7LE
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutPatientLambdaVersionz1mgRDk8DP3eYNoTtx8L6bww8lMp6bMBDdNdVajA
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostNurseLoginLambdaVersionJxwfSz3zwnybpqt4j584ZS2zz8JfBsvXlX0Fnbdk
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PutNurseLambdaVersionfFxI5XctM30IJs7vYEl1iwofmTE1AoPcNp2thwhM6Y0
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - SwaggerUIAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - PostStatusLambdaVersionJclPXGlf0J18dQKT5o7CI651WyOXbeqbROIxoGSZ8uM
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - GetNurseLambdaVersioncLTnW21ymxJT78st9UcJ6FtmTtWjfrcmDalAdk1uc
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetPatientsLambdaVersionf2QeaOoEkNRNHoVFdcmESZcdMdh94iwkliJR3eoT7LE
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMPatientAuthRole
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - SwaggerUIAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - GetNurseLambdaVersioncLTnW21ymxJT78st9UcJ6FtmTtWjfrcmDalAdk1uc
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMNurseAuthRole
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - RPMNurseAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - SwaggerUIAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMPatientAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMNurseAuthRole
+CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - RPMAdminAuthRole
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPoolRoleAttachment - RPMPatientIdentityProviderRoles
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPoolRoleAttachment - RPMAdminIdentityProviderRoles
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPoolRoleAttachment - RPMNurseIdentityProviderRoles
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPoolRoleAttachment - RPMPatientIdentityProviderRoles
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::IdentityPoolRoleAttachment - RPMPatientIdentityProviderRoles
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPoolRoleAttachment - RPMNurseIdentityProviderRoles
+CloudFormation - CREATE_IN_PROGRESS - AWS::Cognito::IdentityPoolRoleAttachment - RPMAdminIdentityProviderRoles
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::IdentityPoolRoleAttachment - RPMNurseIdentityProviderRoles
+CloudFormation - CREATE_COMPLETE - AWS::Cognito::IdentityPoolRoleAttachment - RPMAdminIdentityProviderRoles
+CloudFormation - UPDATE_COMPLETE_CLEANUP_IN_PROGRESS - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetCentersLambdaVersionv4hDxApMOJ6DztAPnoxq7s5itsW1Kj1jrdqgqe7oxLM
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetStatusesLambdaVersionZpf0LME1WgK8JdaovniSDXr53BPU3TNdND8E3L5odA
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetPatientsLambdaVersionGjygCmspO1PcQ12OXyQCPWI3wLtsP2vIjUavOG5a1E
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostPatientLambdaVersion6Yy2JxsHkGKZMERtI2EQkozCcVRfJPAynNhWHCNU
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostStatusLambdaVersionNTtQisjTPNl1ubxSLCntSkhRWgcsAiHC8HiteXkdCUE
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetNursesLambdaVersioneGAGM6jYPvi6Z0SVELIGLobUREwmM1OOtAjzFCLXXQ
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostSendLoginURLPolicyLambdaVersionnsx3RumwbpJyo3w5m2doDFzN0aR5PfPVyguP1o8Yww
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - DeleteStatusLambdaVersionszfvoKyUNOSSq60ZYgzjkQwOeTzHO1cyuBUuF3UXMkc
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostInitializePatientLambdaVersionEZjzaAgPGDdKImDBrgOEjoMpzfVS3Zap7cQ5GXNa44U
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostCenterLambdaVersion8yRB8WrKcjZeizRWiReS3IkusX0CwIvwJ9KtI3N8KbM
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PutCenterLambdaVersionbVdjs4UHH2jKVVNLu20XmWH52le8t5IRI2rEJv56g
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostAdminLoginLambdaVersion0Dbavm0iVW5z7Ty413TaeKcesxzXXm5fYOvvGylWhA
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PutNurseLambdaVersionoyp5tfFRhgmdeLhfnzxePZWspCw4y19ppdN6qf9IgM
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetCenterLambdaVersionm1kFQgM7Fhc7nbmbq6ED26sCJdSuZ3XFTGi5x6RcPc
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostNurseLambdaVersionRAwc0sQgWxMmlxlcxNDRxfabuRnJz3DbTAhB1DniQA
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostPatientLoginLambdaVersion9R7WDmYOSmBGIxkvgUdAoQIiZxEKOO4UCyzMx9WiNIk
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetPatientLambdaVersion7UlIKkbSPSKR4PCiOOei9kPEbsACTkDvLmT1OXnOqRQ
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostNurseLoginLambdaVersion3x1Ky5bVDbSoq4lVi7OVokNZOXKedKrz7HgMNV8DFI
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PutPatientLambdaVersionngDX6QczyedNVfucxA2zvGtomSpdBuicwXRXxa1iQQU
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - PostAcceptPolicyLambdaVersion1xY8VLidcUOTfQAmnpF95mDLqbo7viJo9mkqlnh6Da8
+CloudFormation - DELETE_SKIPPED - AWS::Lambda::Version - GetNurseLambdaVersionEM5AvYeg3X46UHbmURosvvRbrfuVk4cIksAVxo
+CloudFormation - UPDATE_COMPLETE - AWS::CloudFormation::Stack - remote-patient-monitoring-dev
+Serverless: Stack update finished...
+Running javascript file: ./.lib/src/plugins/generateConfigFile.js
+mergeConfigResources
+Running command: ./node_modules/.bin/webpack --mode production --progress
+Hash: 06447ce9552ae0165c99
+Version: webpack 4.44.2
+Time: 64869ms
+Built at: 05/09/2021 1:33:31 AM
+        Asset       Size  Chunks                          Chunk Names
+    bundle.js   3.07 MiB       0  [emitted]        [big]  main
+bundle.js.map   8.29 MiB       0  [emitted] [dev]         main
+   index.html  312 bytes          [emitted]
+Entrypoint main [big] = bundle.js bundle.js.map
+  [7] (webpack)/buildin/global.js 472 bytes {0} [built]
+ [18] (webpack)/buildin/module.js 497 bytes {0} [built]
+ [80] fs (ignored) 15 bytes {0} [built]
+ [81] ./node_modules/@aws-sdk/util-utf8-browser/dist/es/index.js + 2 modules 13.2 KiB {0} [built]
+      |    3 modules
+ [82] ./node_modules/css-loader/dist/cjs.js!./src/webpack/style.css 1.96 KiB {0} [built]
+[169] ./src/webpack/config.json 622 bytes {0} [built]
+[239] buffer (ignored) 15 bytes {0} [optional] [built]
+[241] buffer (ignored) 15 bytes {0} [optional] [built]
+[242] crypto (ignored) 15 bytes {0} [optional] [built]
+[247] util (ignored) 15 bytes {0} [built]
+[249] util (ignored) 15 bytes {0} [built]
+[255] buffer (ignored) 15 bytes {0} [optional] [built]
+[288] buffer (ignored) 15 bytes {0} [optional] [built]
+[291] buffer (ignored) 15 bytes {0} [optional] [built]
+[364] ./src/webpack/index.ts + 150 modules 937 KiB {0} [built]
+      | ./src/webpack/index.ts 734 bytes [built]
+      | ./src/webpack/style.css 332 bytes [built]
+      | ./src/webpack/auth.ts 1.5 KiB [built]
+      | ./src/webpack/swagger.ts 1.47 KiB [built]
+      | ./src/webpack/config.ts 153 bytes [built]
+      |     + 146 hidden modules
+    + 389 hidden modules
+Child HtmlWebpackCompiler:
+     1 asset
+    Entrypoint HtmlWebpackPlugin_0 = __child-HtmlWebpackPlugin_0
+    [0] ./node_modules/html-webpack-plugin/lib/loader.js!./src/webpack/index.ejs 655 bytes {0} [built]
+Service Information
+service: remote-patient-monitoring
+stage: dev
+region: ap-northeast-1
+stack: remote-patient-monitoring-dev
+resources: 111
+api keys:
+  None
+endpoints:
+  None
+functions:
+  postAdminLogin: remote-patient-monitoring-postAdminLogin-dev
+  postNurseLogin: remote-patient-monitoring-postNurseLogin-dev
+  postPatientLogin: remote-patient-monitoring-postPatientLogin-dev
+  getCenters: remote-patient-monitoring-getCenters-dev
+  getCenter: remote-patient-monitoring-getCenter-dev
+  postCenter: remote-patient-monitoring-postCenter-dev
+  putCenter: remote-patient-monitoring-putCenter-dev
+  getNurses: remote-patient-monitoring-getNurses-dev
+  getNurse: remote-patient-monitoring-getNurse-dev
+  postNurse: remote-patient-monitoring-postNurse-dev
+  putNurse: remote-patient-monitoring-putNurse-dev
+  getPatients: remote-patient-monitoring-getPatients-dev
+  getPatient: remote-patient-monitoring-getPatient-dev
+  postPatient: remote-patient-monitoring-postPatient-dev
+  putPatient: remote-patient-monitoring-putPatient-dev
+  postAcceptPolicy: remote-patient-monitoring-postAcceptPolicy-dev
+  postInitializePatient: remote-patient-monitoring-postInitializePatient-dev
+  postSendLoginURLPolicy: remote-patient-monitoring-postSendLoginURL-dev
+  postStatus: remote-patient-monitoring-postStatus-dev
+  getStatuses: remote-patient-monitoring-getStatuses-dev
+  deleteStatus: remote-patient-monitoring-deleteStatus-dev
+layers:
+  None
 
-  Serverless Error ---------------------------------------
+Stack Outputs
+PostNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postNurse-dev:3
+GetNursesLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getNurses-dev:4
+PostSendLoginURLPolicyLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postSendLoginURL-dev:3
+GetPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getPatient-dev:4
+PostAdminLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postAdminLogin-dev:3
+GetCentersLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getCenters-dev:4
+PostInitializePatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postInitializePatient-dev:3
+GetStatusesLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getStatuses-dev:4
+PostCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postCenter-dev:4
+DeleteStatusLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-deleteStatus-dev:4
+ServerlessDeploymentBucketName: remote-patient-monitorin-serverlessdeploymentbuck-14jejnr0z9jc6
+PostStatusLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postStatus-dev:3
+PostPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postPatient-dev:3
+PutCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putCenter-dev:4
+SwaggerBucketName: remote-patient-monitoring-dev-swaggerbucket-psbn5pg3dajq
+GetCenterLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getCenter-dev:4
+GetPatientsLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getPatients-dev:3
+PostAcceptPolicyLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postAcceptPolicy-dev:3
+PutNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putNurse-dev:3
+PutPatientLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-putPatient-dev:3
+GetNurseLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-getNurse-dev:3
+Id: 0wl04yeh4a
+PostNurseLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postNurseLogin-dev:3
+PostPatientLoginLambdaFunctionQualifiedArn: arn:aws:lambda:ap-northeast-1:331693148708:function:remote-patient-monitoring-postPatientLogin-dev:3
 
-  An error occurred: PatientUserPoolDomain - Domain already associated with another user pool. (Service: AWSCognitoIdentityProviderService; Status Code: 400; Error Code: InvalidParameterException; Request ID: 57bec6c7-8d43-4044-8140-c262e9bfa788; Proxy: null).
-
-  Get Support --------------------------------------------
-     Docs:          docs.serverless.com
-     Bugs:          github.com/serverless/serverless/issues
-     Issues:        forum.serverless.com
-
-  Your Environment Information ---------------------------
-     Operating System:          linux
-     Node Version:              12.22.1
-     Framework Version:         2.16.1 (local)
-     Plugin Version:            4.3.0
-     SDK Version:               2.3.2
-     Components Version:        3.4.3
-
+Serverless: Sync bucket: remote-patient-monitoring-dev-swaggerbucket-psbn5pg3dajq:
+Serverless: Path: dist
+Serverless:     File:  bundle.js (application/javascript)
+Serverless:     File:  bundle.js.map (application/json)
+Serverless:     File:  index.html (text/html)
 user1@ubuntu:~/remote-patient-monitoring-api/config$
 ```
 
-ここまでのメモ：deploy実行時に以下の個所でCREATE_FAILEDになる
-```
-CloudFormation - CREATE_FAILED - AWS::Cognito::UserPoolDomain - PatientUserPoolDomain
-CloudFormation - CREATE_FAILED - AWS::Cognito::UserPoolDomain - AdminUserPoolDomain
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - PostCenterApiPermission
-CloudFormation - CREATE_FAILED - AWS::Lambda::Permission - GetCenterApiPermission
-```
-
-Domainが重複しているっぽい。`dev.json`を修正していないからかも。
-```
-  Serverless Error ---------------------------------------
-
-  An error occurred: PatientUserPoolDomain - Domain already associated with another user pool. (Service: AWSCognitoIdentityProviderService; Status Code: 400; Error Code: InvalidParameterException; Request ID: 57bec6c7-8d43-4044-8140-c262e9bfa788; Proxy: null).
-```
 
 # AWSのコスト確認方法
 
