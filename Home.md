@@ -14,6 +14,10 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 * 遠隔患者モニタリングシステムのダッシュボードのクライアントの実行
 
 ***
+# 目次
+https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSアクセスキー発行
+
+***
 
 * リポジトリ
 https://github.com/codeforjapan/remote-patient-monitoring-api
