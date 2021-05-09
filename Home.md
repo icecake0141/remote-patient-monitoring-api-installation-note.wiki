@@ -52,7 +52,7 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 
  [ServerLessアプリケーションの環境設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションの環境設定)
 
-  [`config` ディレクトリ配下のファイルを修正](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#`config` ディレクトリ配下のファイルを修正)
+  [configディレクトリ配下のファイルを修正](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#configディレクトリ配下のファイルを修正)
 
    [プロダクション環境の設定ファイル作成](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#プロダクション環境の設定ファイル作成)
 
@@ -512,7 +512,7 @@ user1@ubuntu:~$
 
 ## ServerLessアプリケーションの環境設定
 
-### `config` ディレクトリ配下のファイルを修正
+### configディレクトリ配下のファイルを修正
 
 ```
 user1@ubuntu:~$ tree --charset=o -L 1 remote-patient-monitoring-api/config/
