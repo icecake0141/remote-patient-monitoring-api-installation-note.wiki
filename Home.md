@@ -13,7 +13,7 @@ https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/
 TBD
 
 # 環境構築
-DEVELOPMENT.md に従ってデプロイ環境を構築
+（以下、DEVELOPMENT.md に従ってデプロイ環境を構築していく）
 
 https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/DEVELOPMENT.md
 
