@@ -18,58 +18,58 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 
 # 目次
 
-■[AWSアクセスキー発行](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSアクセ)
+■ [AWSアクセスキー発行](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSアクセ)
 
-■[環境構築](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#環境構築)
+■ [環境構築](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#環境構築)
 
-■■[jqのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#jqのインストール)
+■■ [jqのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#jqのインストール)
 
-■■[node.jsのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#node.jsのインストール)
+■■ [node.jsのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#node.jsのインストール)
 
-■■[Serverlessフレームワークのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#Serverlessフレームワークのインストール)
+■■ [Serverlessフレームワークのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#Serverlessフレームワークのインストール)
 
-■■■[スタンドアロンバイナリとしてインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#スタンドアロンバイナリとしてインストール)
+■■■ [スタンドアロンバイナリとしてインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#スタンドアロンバイナリとしてインストール)
 
-■■■[参考：npmを使用した場合エラーが出る](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#参考：npmを使用した場合エラーが出る)
+■■■ [参考：npmを使用した場合エラーが出る](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#参考：npmを使用した場合エラーが出る)
 
-■■[aws-cliのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#aws-cliのインストール)
+■■ [aws-cliのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#aws-cliのインストール)
 
-■■■[unzipのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#unzipのインストール)
+■■■ [unzipのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#unzipのインストール)
 
-■■■[AWSCLIのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのインストール)
+■■■ [AWSCLIのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのインストール)
 
-■■■[AWSCLIのプロファイル設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのプロファイル設定)
+■■■ [AWSCLIのプロファイル設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSCLIのプロファイル設定)
 
-■■[npm-run-allのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#npm-run-allのインストール)
+■■ [npm-run-allのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#npm-run-allのインストール)
 
-■■[typescriptのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#typescriptのインストール)
-
-
-
-■[remote-patient-monitoring-apiのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#remote-patient-monitoring-apiのデプロイ)
-
-■■[gitリポジトリのダウンロード](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#gitリポジトリのダウンロード)
-
-■■[ServerLessアプリケーションの環境設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションの環境設定)
-
-■■■[configディレクトリ配下のファイルを修正](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#configディレクトリ配下のファイルを修正)
-
-■■■■[プロダクション環境の設定ファイル作成](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#プロダクション環境の設定ファイル作成)
-
-■■■■[開発環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#開発環境の設定ファイル編集)
-
-■■■■[ステージング環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ステージング環境の設定ファイル編集)
+■■ [typescriptのインストール](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#typescriptのインストール)
 
 
-■[アプリケーションのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#アプリケーションのデプロイ)
 
-■■[ServerLessアプリケーションのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションのデプロイ)
+■ [remote-patient-monitoring-apiのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#remote-patient-monitoring-apiのデプロイ)
+
+■■ [gitリポジトリのダウンロード](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#gitリポジトリのダウンロード)
+
+■■ [ServerLessアプリケーションの環境設定](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションの環境設定)
+
+■■■ [configディレクトリ配下のファイルを修正](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#configディレクトリ配下のファイルを修正)
+
+■■■■ [プロダクション環境の設定ファイル作成](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#プロダクション環境の設定ファイル作成)
+
+■■■■ [開発環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#開発環境の設定ファイル編集)
+
+■■■■ [ステージング環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ステージング環境の設定ファイル編集)
 
 
-■[AWSのコスト確認方法](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSのコスト確認方法)
+■ [アプリケーションのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#アプリケーションのデプロイ)
+
+■■ [ServerLessアプリケーションのデプロイ](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ServerLessアプリケーションのデプロイ)
 
 
-■[そのほか参考にしたサイト](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#そのほか参考にしたサイト)
+■ [AWSのコスト確認方法](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#AWSのコスト確認方法)
+
+
+■ [そのほか参考にしたサイト](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#そのほか参考にしたサイト)
 
 ***
 
