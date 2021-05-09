@@ -6,7 +6,7 @@ https://github.com/codeforjapan/remote-patient-monitoring-api
 
 https://github.com/codeforjapan/remote-patient-monitoring-dashboard
 
-# 遠隔療養者モニタリングシステムのクライアントサービス
+# 遠隔療養者モニタリングシステムのクライアント
 
 https://github.com/codeforjapan/remote-patient-monitoring-client
 
