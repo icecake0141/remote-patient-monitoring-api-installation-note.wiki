@@ -81,6 +81,7 @@ https://github.com/codeforjapan/remote-patient-monitoring-api
 
 このメモはcommit　ID [8df0369](https://github.com/codeforjapan/remote-patient-monitoring-api/commit/8df03696d04982bc620dedcc4881a2f62269270c) を使用して書かれた。
 
+
 * 参考ドキュメント
 
 https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/DEVELOPMENT.md
@@ -138,6 +139,7 @@ user1@ubuntu:~$
 現時点でのLTS最新版は`14.16.1`だが、システム要件に従い`12.x`をインストールする。
 
 NodeSourceのバイナリディストリビューションを使用する。(nvmを使用してもよい)
+
 https://github.com/nodesource/distributions/blob/master/README.md
 
 ### NodeSource 12.xリポジトリの有効化
@@ -331,6 +333,7 @@ user1@ubuntu:~$
 ## aws-cliのインストール
 
 https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/install-cliv2.html
+
 インストールファイルがzip形式で提供されているため、まずunzipをインストールしておく。
 
 ### unzipのインストール
@@ -403,10 +406,13 @@ user1@ubuntu:~$
 ### AWS CLIのプロファイル設定
 
 AWS CLIのプロファイルを設定する。
+
 `$ aws configure --profile your-profile-name`
 
 シェル環境変数に使用するプロファイル名を設定する。
+
 `$ export AWS_PROFILE="your-profile-name"`
+
 ※ ログアウトや機器再起動でこのシェル環境変数は消滅するので、必要な場合は$HOME/.bashrcなどに追加しておく。
 
 ```
@@ -522,6 +528,7 @@ user1@ubuntu:~$
 #### プロダクション環境の設定ファイル作成
 
 ステージング環境用のサンプルファイル `stg.json.sample` を `prd.json` としてコピー。
+
 `user1@ubuntu:~/remote-patient-monitoring-api/config$ cp stg.json.sample prd.json`
 
 本番環境の設定ファイル `config/prd.json` のパラメータを編集。
@@ -761,6 +768,7 @@ user1@ubuntu:~/remote-patient-monitoring-api/config$
 # AWSのコスト確認方法
 
 個人で試していて課金が心配な人向けに役立つかもしれないリンク。
+
 ※ 基本、AWSの無料クレジット枠内に収まるはず。
 
 * AWSの料金体系とコストの確認方法について
@@ -775,6 +783,7 @@ https://docs.aws.amazon.com/ja_jp/AmazonCloudWatch/latest/monitoring/monitor_est
 # そのほか参考にしたサイト
 
 * 本家
+
 https://docs.google.com/document/d/1ctorno5OTSYuyB7PsYhzPf0cWpjVYZmUWK8StfRoN6Q/edit
 
 * しうまいうまー さんの remote-patient-monitoring-api インストールメモ
