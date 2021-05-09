@@ -21,11 +21,13 @@ OS環境としてUbuntu 20.04.1 LTSを用意。
 
 `20.04.1 LTS (GNU/Linux 5.4.0-72-generic x86_64)`
 
-Dependencyとして以下4つのソフトウェアが挙げられているので順次インストール。
-* Serverless
-* node version 12.x
+Dependencyとして以下4つのソフトウェアが挙げられているので順次インストールしていく。
 * jq
+* node version 12.x
+* Serverless
 * sed (Ubuntuではプリインストール)
+
+AWSへのデプロイ作業のために以下のソフトウェアのインストールも必要になる。
 * aws-cli
 * npm-run-all (デプロイに必要)
 * typescript (デプロイに必要)
