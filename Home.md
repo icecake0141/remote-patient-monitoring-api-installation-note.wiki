@@ -1,5 +1,6 @@
 # はじめに
 本テキストは遠隔患者モニタリングシステム (https://github.com/codeforjapan/remote-patient-monitoring-api) のインストールの作業ログとなります。
+
 INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 
 ## このメモでやっていること
