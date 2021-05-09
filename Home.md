@@ -608,7 +608,10 @@ user1@ubuntu:~$
 
 `$ npm run deploy`
 
+開発、試験、プロダクションの3つのアプリケーション環境がデプロイされる。
+
 ※ 初回のデプロイには5分ぐらいかかる
+
 
 ```
 user1@ubuntu:~/remote-patient-monitoring-api/config$ npm run deploy
