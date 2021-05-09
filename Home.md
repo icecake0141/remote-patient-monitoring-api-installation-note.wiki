@@ -53,11 +53,11 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 
   [`config` ディレクトリ配下のファイルを修正](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#`config` ディレクトリ配下のファイルを修正)
 
-   [プロダクション環境の設定ファイル作成 prd.json](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#プロダクション環境の設定ファイル作成 prd.json)
+   [プロダクション環境の設定ファイル作成](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#プロダクション環境の設定ファイル作成)
 
-   [開発環境の設定ファイル編集 dev.json](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#開発環境の設定ファイル編集 dev.json)
+   [開発環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#開発環境の設定ファイル編集)
 
-   [ステージング環境の設定ファイル編集 stg.json](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ステージング環境の設定ファイル編集 stg.json)
+   [ステージング環境の設定ファイル編集](https://github.com/icecake0141/remote-patient-monitoring-api-installation-note/wiki#ステージング環境の設定ファイル編集)
 
 
 
@@ -515,7 +515,7 @@ remote-patient-monitoring-api/config/
 user1@ubuntu:~$
 ```
 
-#### プロダクション環境の設定ファイル作成 prd.json
+#### プロダクション環境の設定ファイル作成
 
 ステージング環境用のサンプルファイル `stg.json.sample` を `prd.json` としてコピー。
 `user1@ubuntu:~/remote-patient-monitoring-api/config$ cp stg.json.sample prd.json`
@@ -542,7 +542,7 @@ user1@ubuntu:~$
 }
 ```
 
-#### 開発環境の設定ファイル編集 dev.json
+#### 開発環境の設定ファイル編集
 
 開発環境の設定ファイル `config/dev.json` のパラメータを編集。
 
@@ -566,7 +566,7 @@ user1@ubuntu:~$
 }
 ```
 
-#### ステージング環境の設定ファイル編集 stg.json
+#### ステージング環境の設定ファイル編集
 
 テスト環境の設定ファイル `config/stg.json` のパラメータを編集。
 
