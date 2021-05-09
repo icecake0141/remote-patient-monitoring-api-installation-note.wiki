@@ -1,10 +1,23 @@
 # はじめに
-本テキストは遠隔患者モニタリングシステム (https://github.com/codeforjapan/remote-patient-monitoring-api) のインストールを試してみたメモになります。
+本テキストは遠隔患者モニタリングシステム (https://github.com/codeforjapan/remote-patient-monitoring-api) のインストールの作業ログとなります。
+INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
+
+## このメモでやっていること
+
+* ServerLessアプリケーションのデプロイ用環境の構築
+* ServerLessアプリケーション(遠隔患者モニタリングシステムのAPIサーバ)のAWSへのデプロイ
+* APIサーバの動作確認
+
+## このメモで(まだ)やっていないこと
+
+* 遠隔患者モニタリングシステムのダッシュボードのデプロイ
+* 遠隔患者モニタリングシステムのダッシュボードのクライアントの実行
 
 ***
 
 * リポジトリ
 https://github.com/codeforjapan/remote-patient-monitoring-api
+このメモはcommit　ID [8df0369](https://github.com/codeforjapan/remote-patient-monitoring-api/commit/8df03696d04982bc620dedcc4881a2f62269270c) を使用して書かれた。
 
 * 参考ドキュメント
 https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/DEVELOPMENT.md
@@ -1225,6 +1238,20 @@ Domainが重複しているっぽい。`dev.json`を修正していないから�
 
   An error occurred: PatientUserPoolDomain - Domain already associated with another user pool. (Service: AWSCognitoIdentityProviderService; Status Code: 400; Error Code: InvalidParameterException; Request ID: 57bec6c7-8d43-4044-8140-c262e9bfa788; Proxy: null).
 ```
+
+# AWSのコスト確認方法
+
+個人で試していて課金が心配な人向けに役立つかもしれないリンク。
+※ 基本、AWSの無料クレジット枠内に収まるはず。
+
+* AWSの料金体系とコストの確認方法について
+https://service.plan-b.co.jp/blog/creative/7312/
+
+* AWS から請求書を受け取り、その課金されているリソースが見つからないときはどうすればいいですか?
+https://aws.amazon.com/jp/premiumsupport/knowledge-center/resources-unexpected-charges/
+
+* AWS の予想請求額をモニタリングする請求アラームの作成
+https://docs.aws.amazon.com/ja_jp/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html
 
 # そのほか参考にしたサイト
 
