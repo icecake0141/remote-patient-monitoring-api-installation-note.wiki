@@ -75,10 +75,13 @@ INSTALL.mdの代わりとしてどなたかのお役に立てば幸いです。
 ***
 
 * リポジトリ
+
 https://github.com/codeforjapan/remote-patient-monitoring-api
+
 このメモはcommit　ID [8df0369](https://github.com/codeforjapan/remote-patient-monitoring-api/commit/8df03696d04982bc620dedcc4881a2f62269270c) を使用して書かれた。
 
 * 参考ドキュメント
+
 https://github.com/codeforjapan/remote-patient-monitoring-api/blob/develop/docs/DEVELOPMENT.md
 
 # AWSアクセスキー発行
