@@ -1002,6 +1002,12 @@ remote-patient-monitoring-api/util/config.jsonの中の以下の値をチェッ�
 }
 ```
 
+この出力の中の、DomainNameに対応する値がアクセス先のURLとなる。
+
+`"DomainName": "XXXXXXXX.cloudfront.net",`
+
+ローカルマシンのブラウザを起動して得られたURLにアクセスする。
+
 
 # AWSのコスト確認方法
 
