@@ -857,6 +857,151 @@ Ran all test suites matching /test\/e2e/i.
 user1@ubuntu:~/remote-patient-monitoring-api$
 ```
 
+## SwaggerUIへのアクセス TBD
+
+MacOSなどローカルでビルドしている場合は以下のスクリプトでアクセス可能。(npm run openSwaggerUIに相当)
+remote-patient-monitoring-api/util/open_swagger-ui.sh
+
+リモートの非GUI環境でビルドしている場合は以下の手順でUIにアクセス
+(remote-patient-monitoring-api/util$ cat ./config.json | jq -r '.distribution.SwaggerUIDistribution')
+
+remote-patient-monitoring-api/util/config.jsonの中の以下の値をチェック。
+"distribution":{"SwaggerUIDistribution":"XXXXXXX"}
+
+`$ aws cloudfront get-distribution --id XXXXXXXX`
+
+```
+{
+    "ETag": "XXXXXXXX",
+    "Distribution": {
+        "Id": "XXXXXXXX",
+        "ARN": "arn:aws:cloudfront::XXXXXXXX:distribution/XXXXXXXX",
+        "Status": "Deployed",
+        "LastModifiedTime": "2021-05-09T01:28:34.697000+00:00",
+        "InProgressInvalidationBatches": 0,
+        "DomainName": "XXXXXXXX.cloudfront.net",
+        "ActiveTrustedSigners": {
+            "Enabled": false,
+            "Quantity": 0
+        },
+        "ActiveTrustedKeyGroups": {
+            "Enabled": false,
+            "Quantity": 0
+        },
+        "DistributionConfig": {
+            "CallerReference": "XXXXXXXX",
+            "Aliases": {
+                "Quantity": 0
+            },
+            "DefaultRootObject": "index.html",
+            "Origins": {
+                "Quantity": 1,
+                "Items": [
+                    {
+                        "Id": "swaggerS3",
+                        "DomainName": "XXXXXXXX",
+                        "OriginPath": "",
+                        "CustomHeaders": {
+                            "Quantity": 0
+                        },
+                        "S3OriginConfig": {
+                            "OriginAccessIdentity": "origin-access-identity/cloudfront/XXXXXXXX"
+                        },
+                        "ConnectionAttempts": 3,
+                        "ConnectionTimeout": 10,
+                        "OriginShield": {
+                            "Enabled": false
+                        }
+                    }
+                ]
+            },
+            "OriginGroups": {
+                "Quantity": 0
+            },
+            "DefaultCacheBehavior": {
+                "TargetOriginId": "swaggerS3",
+                "TrustedSigners": {
+                    "Enabled": false,
+                    "Quantity": 0
+                },
+                "TrustedKeyGroups": {
+                    "Enabled": false,
+                    "Quantity": 0
+                },
+                "ViewerProtocolPolicy": "redirect-to-https",
+                "AllowedMethods": {
+                    "Quantity": 2,
+                    "Items": [
+                        "HEAD",
+                        "GET"
+                    ],
+                    "CachedMethods": {
+                        "Quantity": 2,
+                        "Items": [
+                            "HEAD",
+                            "GET"
+                        ]
+                    }
+                },
+                "SmoothStreaming": false,
+                "Compress": true,
+                "LambdaFunctionAssociations": {
+                    "Quantity": 0
+                },
+                "FunctionAssociations": {
+                    "Quantity": 0
+                },
+                "FieldLevelEncryptionId": "",
+                "ForwardedValues": {
+                    "QueryString": false,
+                    "Cookies": {
+                        "Forward": "none"
+                    },
+                    "Headers": {
+                        "Quantity": 0
+                    },
+                    "QueryStringCacheKeys": {
+                        "Quantity": 0
+                    }
+                },
+                "MinTTL": 0,
+                "DefaultTTL": 86400,
+                "MaxTTL": 31536000
+            },
+            "CacheBehaviors": {
+                "Quantity": 0
+            },
+            "CustomErrorResponses": {
+                "Quantity": 0
+            },
+            "Comment": "remote-patient-monitoring-dev-swaggerui",
+            "Logging": {
+                "Enabled": false,
+                "IncludeCookies": false,
+                "Bucket": "",
+                "Prefix": ""
+            },
+            "PriceClass": "PriceClass_100",
+            "Enabled": true,
+            "ViewerCertificate": {
+                "CloudFrontDefaultCertificate": true,
+                "MinimumProtocolVersion": "TLSv1",
+                "CertificateSource": "cloudfront"
+            },
+            "Restrictions": {
+                "GeoRestriction": {
+                    "RestrictionType": "none",
+                    "Quantity": 0
+                }
+            },
+            "WebACLId": "",
+            "HttpVersion": "http2",
+            "IsIPV6Enabled": true
+        }
+    }
+}
+```
+
 
 # AWSのコスト確認方法
 
