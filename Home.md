@@ -817,6 +817,8 @@ NEW USER CONFIRMED
 user1@ubuntu:~/remote-patient-monitoring-api$
 ```
 
+後ほど使用するので、最後に表示されるIdTokenの文字列を保存しておくこと。
+
 ※なお、前述のAWS CLIの手順でregionを指定していないと以下のエラーになる。
 ```
 user1@ubuntu:~/remote-patient-monitoring-api/util$ npm run createAdmin
@@ -826,8 +828,6 @@ You must specify a region. You can also configure your region by running "aws co
 create failed
 user1@ubuntu:~/remote-patient-monitoring-api/util$
 ```
-
-なお、AWSのregionを
 
 # AWSのコスト確認方法
 
