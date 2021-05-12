@@ -415,15 +415,15 @@ AWS CLIのプロファイルを設定する。
 
 ```
 user1@ubuntu:~$ aws configure --profile my_profile
-AWS Access Key ID [None]: XXXXXXXXXXX (キーIDを入力)
-AWS Secret Access Key [None]: XXXXXXXXXXXXXXXXXXXXXX (アクセスキーを入力)
-Default region name [None]:
+AWS Access Key ID [None]: XXXXXXXXXXX #キーIDを入力
+AWS Secret Access Key [None]: XXXXXXXXXXXXXXXXXXXXXX #アクセスキーを入力
+Default region name [None]: ap-northeast-1 #現状、決め打ちでap-northeast-1を指定する
 Default output format [None]:
 user1@ubuntu:~$
 user1@ubuntu:~$ export AWS_PROFILE="my_profile"
 user1@ubuntu:~$
 ```
-※ Default region nameに何も指定しなければ、以降の手順では自動的に `ap-northeast-1` が選択される
+※設定された内容は ~/.aws/ の credentials、config に保存されている。
 
 ## npm-run-allのインストール
 
@@ -765,6 +765,69 @@ Serverless:     File:  index.html (text/html)
 user1@ubuntu:~/remote-patient-monitoring-api/config$
 ```
 
+
+## 管理者ユーザの作成
+
+util/.secret.json というファイルを作成し、ダッシュボードの管理者ユーザのIDとパスワードを設定する。
+
+`$ touch util/.secret.json`
+`$ お好みのエディタ or vi util/.secret.json`
+
+```
+{
+  "auth_user":"adminuser", #任意の文字列 
+  "auth_pass":"Rea11y-Complic8ed" #変えてください。英数大文字小文字両方を含みで8文字以上、さらに数字と記号が最低1つずつ必要
+}
+```
+
+ファイルの作成後、以下のコマンドで管理者ユーザが作成される。
+
+`$ cd remote-patient-monitoring-api`
+`$ npm run createAdmin`
+
+```
+user1@ubuntu:~/remote-patient-monitoring-api$ npm run createAdmin
+#--- create admin user
+{
+  "ChallengeName": "NEW_PASSWORD_REQUIRED",
+  "Session": 
+ <中略>
+  "ChallengeParameters": {
+    "USER_ID_FOR_SRP": "catadmin",
+    "requiredAttributes": "[]",
+    "userAttributes": "{}"
+  }
+}
+ <中略>
+#--- set new password
+{
+  "ChallengeParameters": {},
+  "AuthenticationResult": {
+    "AccessToken": 
+ <中略>
+    "ExpiresIn": 3600,
+    "TokenType": "Bearer",
+    "RefreshToken": 
+ <中略>
+    "IdToken":
+ <中略>
+  }
+}
+NEW USER CONFIRMED
+user1@ubuntu:~/remote-patient-monitoring-api$
+```
+
+※なお、前述のAWS CLIの手順でregionを指定していないと以下のエラーになる。
+```
+user1@ubuntu:~/remote-patient-monitoring-api/util$ npm run createAdmin
+#--- create admin user
+
+You must specify a region. You can also configure your region by running "aws configure".
+create failed
+user1@ubuntu:~/remote-patient-monitoring-api/util$
+```
+
+なお、AWSのregionを
 
 # AWSのコスト確認方法
 
