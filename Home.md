@@ -829,6 +829,35 @@ create failed
 user1@ubuntu:~/remote-patient-monitoring-api/util$
 ```
 
+# E2Eテストの実行
+
+以下のコマンドでテストを実行する。
+※ システム全体が正しく動作することを確認するため、E2E(End to End)テストを実行する。
+
+`$ npm run test:e2e`
+
+```
+user1@ubuntu:~/remote-patient-monitoring-api$ npm run test:e2e
+do you delete all cognito data really ? (y/n):y
+DELETE Nurses
+DELETE Patients
+  console.log
+
+ <中略>
+
+Test Suites: 1 passed, 1 total
+Tests:       83 passed, 83 total
+Snapshots:   0 total
+Time:        88.277 s
+Ran all test suites matching /test\/e2e/i.
+  console.log
+
+ <後略>
+
+user1@ubuntu:~/remote-patient-monitoring-api$
+```
+
+
 # AWSのコスト確認方法
 
 個人で試していて課金が心配な人向けに役立つかもしれないリンク。
