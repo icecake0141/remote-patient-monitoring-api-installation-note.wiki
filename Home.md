@@ -113,7 +113,7 @@ AWSへのデプロイ作業のために以下のソフトウェアのインス�
 `$ sudo apt-get install jq`
 
 <details>
-  <summary>Click to expand </summary>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ sudo apt-get install jq
@@ -147,6 +147,9 @@ https://github.com/nodesource/distributions/blob/master/README.md
 
 ### NodeSource 12.xリポジトリの有効化
 `$ curl -fsSL https://deb.nodesource.com/setup_12.x | sudo bash -`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ curl -fsSL https://deb.nodesource.com/setup_12.x | sudo bash -
@@ -203,9 +206,13 @@ Reading package lists... Done
 
 user1@ubuntu:~$
 ```
+</details>
 
 ### nodejsのインストール
 `$ sudo apt-get install -y nodejs`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ sudo apt-get install -y nodejs
@@ -228,10 +235,15 @@ Processing triggers for man-db (2.9.1-1) ...
 user1@ubuntu:~$
 ```
 
+</details>
+
 ## Serverlessフレームワークのインストール
 
 ### スタンドアロンバイナリとしてインストール
 `$ curl -o- -L https://slss.io/install | sudo bash`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ curl -o- -L https://slss.io/install | sudo bash
@@ -272,10 +284,15 @@ export PATH="$HOME/.serverless/bin:$PATH"
 user1@ubuntu:~$
 ```
 
+</details>
+
 ### 参考：npmを使用した場合エラーが出る
 ※ npmを使用してインストールするといくつかエラーを吐く。nodeのメジャーバージョンが古いため？
 
 `$ npm install -g serverless`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ sudo npm install -g serverless
@@ -333,6 +350,8 @@ added 602 packages from 422 contributors in 45.596s
 user1@ubuntu:~$
 ```
 
+</details>
+
 ## aws-cliのインストール
 
 https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/install-cliv2.html
@@ -341,6 +360,9 @@ https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/install-cliv2.html
 
 ### unzipのインストール
 `$ sudo apt-get install unzip`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ sudo apt-get install unzip
@@ -365,6 +387,7 @@ Processing triggers for mime-support (3.64ubuntu1) ...
 Processing triggers for man-db (2.9.1-1) ...
 user1@ubuntu:~$
 ```
+</details>
 
 ### AWSCLIのインストール
 
@@ -373,6 +396,9 @@ user1@ubuntu:~$
 `$ unzip awscliv2.zip`
 
 `$ sudo ./aws/install`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
@@ -406,6 +432,8 @@ aws-cli/2.2.3 Python/3.8.8 Linux/5.4.0-72-generic exe/x86_64.ubuntu.20 prompt/of
 user1@ubuntu:~$
 ```
 
+</details>
+
 ### AW CLIのプロファイル設定
 
 AWS CLIのプロファイルを設定する。
@@ -418,6 +446,9 @@ AWS CLIのプロファイルを設定する。
 
 ※ ログアウトや機器再起動でこのシェル環境変数は消滅するので、必要な場合は$HOME/.bashrcなどに追加しておく。
 
+<details>
+  <summary>Click to expand</summary>
+
 ```
 user1@ubuntu:~$ aws configure --profile my_profile
 AWS Access Key ID [None]: XXXXXXXXXXX #キーIDを入力
@@ -428,6 +459,8 @@ user1@ubuntu:~$
 user1@ubuntu:~$ export AWS_PROFILE="my_profile"
 user1@ubuntu:~$
 ```
+</details>
+
 ※設定された内容は ~/.aws/ の credentials、config に保存されている。
 
 ## npm-run-allのインストール
@@ -435,6 +468,9 @@ user1@ubuntu:~$
 serverlessのデプロイ中で`npm-run-all`が使用されているためインストールが必要。
 
 `$ sudo npm install -g npm-run-all`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ sudo npm install -g npm-run-all
@@ -445,6 +481,8 @@ user1@ubuntu:~$ sudo npm install -g npm-run-all
 added 69 packages from 40 contributors in 3.239s
 user1@ubuntu:~$
 ```
+</details>
+
 (メモ:グローバルではなくローカルインストールの方が良さそう）
 
 ## typescriptのインストール
@@ -452,6 +490,9 @@ user1@ubuntu:~$
 serverlessのデプロイ中で`tsc`が使用されているためインストールが必要。
 
 `$ sudo npm install -g typescript`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ sudo npm install -g typescript
@@ -461,6 +502,9 @@ user1@ubuntu:~$ sudo npm install -g typescript
 added 1 package from 1 contributor in 2.109s
 user1@ubuntu:~$
 ```
+
+</details>
+
 (メモ:グローバルではなくローカルインストールの方が良さそう）
 
 
@@ -472,6 +516,9 @@ user1@ubuntu:~$
 
 `serverless install -u https://github.com/your-url-to-the-serverless-service`
 
+<details>
+  <summary>Click to expand</summary>
+
 ```
 user1@ubuntu:~$ serverless install -u https://github.com/codeforjapan/remote-patient-monitoring-api.git
 Serverless: Running "serverless" installed locally (in service node_modules)
@@ -480,7 +527,12 @@ Serverless: Successfully installed "remote-patient-monitoring-api"
 user1@ubuntu:~$
 ```
 
+</details>
+
 実行ディレクトリ直下に remote-patient-monitoring-api/ というディレクトリツリーができる。
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ tree --charset=o -L 1 remote-patient-monitoring-api/
@@ -513,9 +565,14 @@ remote-patient-monitoring-api/
 user1@ubuntu:~$
 ```
 
+</details>
+
 ## ServerLessアプリケーションの環境設定
 
 ### configディレクトリ配下のファイルを修正
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~$ tree --charset=o -L 1 remote-patient-monitoring-api/config/
@@ -528,6 +585,8 @@ remote-patient-monitoring-api/config/
 user1@ubuntu:~$
 ```
 
+</details>
+
 #### プロダクション環境の設定ファイル作成
 
 ステージング環境用のサンプルファイル `stg.json.sample` を `prd.json` としてコピー。
@@ -537,6 +596,10 @@ user1@ubuntu:~$
 本番環境の設定ファイル `config/prd.json` のパラメータを編集。
 
 `prd.json`
+
+<details>
+  <summary>Click to expand</summary>
+
 ```
 {
   "AuthAdminUserPoolDomain": "rpm-admin",                        # rpmの部分を変更する。AWSリージョン内で一意な名前である必要がある。
@@ -556,11 +619,17 @@ user1@ubuntu:~$
 }
 ```
 
+</details>
+
 #### 開発環境の設定ファイル編集
 
 開発環境の設定ファイル `config/dev.json` のパラメータを編集。
 
 `dev.json`
+
+<details>
+  <summary>Click to expand</summary>
+
 ```
 {
   "AuthAdminUserPoolDomain": "dev-icecake-rpm-admin",
@@ -580,11 +649,17 @@ user1@ubuntu:~$
 }
 ```
 
+</details>
+
 #### ステージング環境の設定ファイル編集
 
 テスト環境の設定ファイル `config/stg.json` のパラメータを編集。
 
 `stg.json`
+
+<details>
+  <summary>Click to expand</summary>
+
 ```
 {
   "AuthAdminUserPoolDomain": "stg-icecake-rpm-admin",
@@ -604,6 +679,7 @@ user1@ubuntu:~$
 }
 ```
 
+</details>
 
 # アプリケーションのデプロイ
 
@@ -615,6 +691,8 @@ user1@ubuntu:~$
 
 ※ 初回のデプロイには5分ぐらいかかる
 
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~/remote-patient-monitoring-api/config$ npm run deploy
@@ -770,6 +848,7 @@ Serverless:     File:  index.html (text/html)
 user1@ubuntu:~/remote-patient-monitoring-api/config$
 ```
 
+</details>
 
 ## 管理者ユーザの作成
 
@@ -789,6 +868,9 @@ util/.secret.json というファイルを作成し、ダッシュボードの�
 
 `$ cd remote-patient-monitoring-api`
 `$ npm run createAdmin`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~/remote-patient-monitoring-api$ npm run createAdmin
@@ -822,6 +904,8 @@ NEW USER CONFIRMED
 user1@ubuntu:~/remote-patient-monitoring-api$
 ```
 
+</details>
+
 後ほど使用するので、最後に表示されるIdTokenの文字列を保存しておくこと。
 
 ※なお、前述のAWS CLIの手順でregionを指定していないと以下のエラーになる。
@@ -840,6 +924,9 @@ user1@ubuntu:~/remote-patient-monitoring-api/util$
 ※ システム全体が正しく動作することを確認するため、E2E(End to End)テストを実行する。
 
 `$ npm run test:e2e`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 user1@ubuntu:~/remote-patient-monitoring-api$ npm run test:e2e
@@ -861,6 +948,7 @@ Ran all test suites matching /test\/e2e/i.
 
 user1@ubuntu:~/remote-patient-monitoring-api$
 ```
+</details>
 
 ## SwaggerUIへのアクセス TBD
 
@@ -874,6 +962,9 @@ remote-patient-monitoring-api/util/config.jsonの中の以下の値をチェッ�
 "distribution":{"SwaggerUIDistribution":"XXXXXXX"}
 
 `$ aws cloudfront get-distribution --id XXXXXXXX`
+
+<details>
+  <summary>Click to expand</summary>
 
 ```
 {
@@ -1006,6 +1097,8 @@ remote-patient-monitoring-api/util/config.jsonの中の以下の値をチェッ�
     }
 }
 ```
+
+</details>
 
 この出力の中の、DomainNameに対応する値がアクセス先のURLとなる。
 
