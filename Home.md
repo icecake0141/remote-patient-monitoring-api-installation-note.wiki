@@ -113,7 +113,8 @@ AWSへのデプロイ作業のために以下のソフトウェアのインス�
 `$ sudo apt-get install jq`
 
 <details>
-  <summary>Click to expand!/summary>
+  <summary>Click to expand </summary>
+
 ```
 user1@ubuntu:~$ sudo apt-get install jq
 [sudo] password for user1:
