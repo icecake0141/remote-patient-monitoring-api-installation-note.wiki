@@ -111,6 +111,9 @@ AWSへのデプロイ作業のために以下のソフトウェアのインス�
 (JSONデータ加工)
 
 `$ sudo apt-get install jq`
+
+<details>
+  <summary>Click to expand!/summary>
 ```
 user1@ubuntu:~$ sudo apt-get install jq
 [sudo] password for user1:
@@ -130,6 +133,7 @@ Setting up jq (1.6-1ubuntu0.20.04.1) ...
 Processing triggers for man-db (2.9.1-1) ...
 user1@ubuntu:~$
 ```
+</details>
 
 ## node.jsのインストール
 (サーバサイドjavascriptランタイム)
